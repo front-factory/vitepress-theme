@@ -14,9 +14,9 @@ every markdown feature keep working, while the whole surface is redrawn.
 
 Try it live on StackBlitz — no installation required:
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/~/github.com/front-factory/vitepress-theme?startScript=dev:playground)
+[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/~/github.com/front-factory/vitepress-theme?startScript=dev)
 
-Or run it locally with `npm run dev:playground`.
+Or run it locally with `npm run dev`.
 
 ## Install
 
@@ -75,13 +75,12 @@ The playground is the reference. Each page below is the source of a page of the 
 
 ```bash
 npm install
-npm run dev              # rebuilds dist/style.css on change
-npm run dev:playground   # builds the stylesheet, then serves the demo site
+npm run dev              # builds the stylesheet, then serves the demo site
 npm run typecheck        # vue-tsc over the components and the config types
 ```
 
 `src/index.ts` imports `dist/style.css`, so the stylesheet has to exist before anything can start;
-both playground scripts build it first. Run `npm run dev` alongside to keep it rebuilding on change.
+both playground scripts build it first.
 
 The playground under `playground/` exercises the whole surface: home, doc pages, every markdown
 feature and every component.

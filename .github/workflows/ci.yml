@@ -124,7 +124,7 @@ jobs:
         run: npm run build:playground
 
       - name: Accessibility tests
-        run: npm run test:e2e
+        run: npm test
 
       - name: Upload the test report
         if: ${{ failure() }}
