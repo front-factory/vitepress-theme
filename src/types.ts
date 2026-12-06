@@ -271,7 +271,7 @@ export interface ThemeOptions {
     og?: boolean | OgConfig
     /** Version menu in the navigation bar, beside the site title. */
     versions?: VersionsConfig
-    /** Order of the search box and the nav menu links in the top bar. Defaults to `search-first`. */
+    /** Order of the search box and the nav menu links in the top bar. Defaults to `menu-first`. */
     navOrder?: 'search-first' | 'menu-first'
     /**
      * Pins the navigation bar to the top of the viewport while scrolling. Defaults to `true`; set
