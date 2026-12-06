@@ -297,7 +297,6 @@ export default defineConfig<ThemeConfig>({
             copyright: 'Copyright © 2026 <a href="https://frontfactory.dev">Front Factory</a>.'
         },
         ff: {
-            navOrder: 'menu-first',
             progress: true,
             llms: true,
             og: {
