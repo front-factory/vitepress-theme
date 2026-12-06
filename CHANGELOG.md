@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.13.0](https://github.com/front-factory/vitepress-theme/compare/v1.12.0...v1.13.0) (2026-12-06)
+
+### Features
+
+* **nav:** default navOrder to menu-first ([5a92afe](https://github.com/front-factory/vitepress-theme/commit/5a92afeeace29961b620b4d634210e375de44eee))
+
+### Bug Fixes
+
+* **doc:** float heading badges to the end of the line ([9c4c6ed](https://github.com/front-factory/vitepress-theme/commit/9c4c6ed6a74f2fe2664101e40e38e853974a8726))
+* **doc:** outline inline code so it stands out from the page ([190d978](https://github.com/front-factory/vitepress-theme/commit/190d978f3115fd3440a49708c271a1fcc74f16a6))
+* **doc:** render share menu logos with the footer's icons ([7f0b3f5](https://github.com/front-factory/vitepress-theme/commit/7f0b3f556fc2d68de7cb497a5f1e2972fb2fc846))
+* **og:** widen the satori peer range to 0.64 ([fac07fe](https://github.com/front-factory/vitepress-theme/commit/fac07fe8c010ee35665ce57c4e04a958b394c8eb))
+
 ## [1.12.0](https://github.com/front-factory/vitepress-theme/compare/v1.11.0...v1.12.0) (2026-11-25)
 
 ### Features
