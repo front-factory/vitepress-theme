@@ -8,7 +8,7 @@ import { Callout, CardGrid } from '@frontfactory/vitepress-theme'
 
 `layout: blog` in a page's frontmatter works because the theme registers a component named `blog`. See [Blog](/guide/configuration#blog).
 
-## Cards
+## Cards <Badge type="since" text="1.0.0" />
 
 <CardGrid :columns="2">
 <Card title="Tokens" link="/guide/configuration">
@@ -49,7 +49,7 @@ Hamburger and full-screen menu, untouched.
 |------|------|---------|-------------|
 | `columns` | `number \| string` | `2` | Number of columns. |
 
-## API entries
+## API entries <Badge type="since" text="1.0.0" />
 
 <Api name="refs()" kind="function" signature="refs($tokens, $namespace: null) => Map" since="5.0">
 
@@ -80,7 +80,7 @@ Replaced by `refs()`.
 | `since` | `string` | — | Version the symbol appeared in. |
 | `deprecated` | `boolean` | — | Marks the symbol as deprecated. |
 
-## Callouts
+## Callouts <Badge type="since" text="1.8.0" />
 
 The same note as a `::: tip` container, for places a container cannot reach — inside another
 component, or with a type bound to data.
@@ -104,7 +104,7 @@ Without a `title`, the type is printed instead.
 | `type` | `string` | `'note'` | One of `tip`, `info`, `note`, `important`, `warning`, `danger`, `caution`. |
 | `title` | `string` | — | Label printed above the text; defaults to the type. |
 
-## Steps
+## Steps <Badge type="since" text="1.0.0" />
 
 <Steps>
 
@@ -114,7 +114,7 @@ Without a `title`, the type is printed instead.
 
 </Steps>
 
-## Tabs
+## Tabs <Badge type="since" text="1.8.0" />
 
 Groups sharing a `syncKey` switch together, and the choice is remembered. Markdown inside a `<Tab>`
 needs a blank line before and after it. Set `ariaLabel` to give the tab list an accessible name.
@@ -166,7 +166,7 @@ pnpm docs:dev
 |------|------|---------|-------------|
 | `label` | `string` | required | Text of the tab; also the value shared between groups with the same `syncKey`. |
 
-## Timeline
+## Timeline <Badge type="since" text="1.8.0" />
 
 Entry titles are `<h3>` by default. Set `level` on `<Timeline>` (2 to 6) to fit the surrounding outline.
 
@@ -196,7 +196,7 @@ Four ready-made accents behind a single option.
 | `date` | `string` | — | Date or period, printed as a small monospaced label above the title. |
 | `title` | `string` | — | Heading of the entry. |
 
-## File tree
+## File tree <Badge type="since" text="1.8.0" />
 
 A trailing `/` or nested items mark a folder.
 
@@ -215,7 +215,7 @@ A trailing `/` or nested items mark a folder.
 
 </FileTree>
 
-## Badges
+## Badges <Badge type="since" text="1.0.0" />
 
 <Badge type="new" text="new" /> <Badge type="beta" text="beta" /> <Badge type="deprecated" text="deprecated" /> <Badge type="since" text="1.7.0" /> <Badge type="tip" text="tip" />
 
@@ -228,6 +228,6 @@ A trailing `/` or nested items mark a folder.
 | `text` | `string` | — | Text of the badge; for `since`, the version. |
 | `type` | `string` | — | `tip`, `info`, `warning` and `danger` come from VitePress; `new`, `beta`, `deprecated` and `since` from the theme. |
 
-## Keys
+## Keys <Badge type="since" text="1.0.0" />
 
 <Kbd>⌘</Kbd> <Kbd>K</Kbd> opens the search dialog.

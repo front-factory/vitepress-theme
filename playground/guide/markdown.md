@@ -2,7 +2,7 @@
 
 Every markdown feature of the default theme is left untouched — only its clothes change.
 
-## Blocks
+## Blocks <Badge type="since" text="1.0.0" />
 
 ::: info
 An informational note, ruled rather than boxed.
@@ -41,7 +41,7 @@ GitHub's alert syntax renders through the same custom-block styling:
 > [!CAUTION]
 > Advises about risks or negative outcomes.
 
-## Code
+## Code <Badge type="since" text="1.0.0" />
 
 ```scss
 @use 'magnesium' as mg;
@@ -106,7 +106,7 @@ yarn add @frontfactory/vitepress-theme
 
 :::
 
-## Tables
+## Tables <Badge type="since" text="1.0.0" />
 
 | Property | Type | Default |
 | --- | --- | --- |
@@ -116,11 +116,11 @@ yarn add @frontfactory/vitepress-theme
 | `footerColumns` | `FooterColumn[]` | `[]` |
 | `footerSocial` | `boolean` | `true` |
 
-## Quotes
+## Quotes <Badge type="since" text="1.0.0" />
 
 > Typography is what language looks like when it is standing still.
 
-## Lists
+## Lists <Badge type="since" text="1.0.0" />
 
 - Hairlines instead of shadows.
 - Monospace for anything that is data rather than prose.
@@ -130,11 +130,11 @@ yarn add @frontfactory/vitepress-theme
 2. Override the accent.
 3. Ship.
 
-## Badges
+## Badges <Badge type="since" text="1.0.0" />
 
 Heading with a badge <Badge type="tip" text="new" /> and another <Badge type="warning" text="beta" />.
 
-## Math
+## Math <Badge type="since" text="1.12.0" />
 
 An inline formula, $a^2 + b^2 = c^2$, inside a sentence.
 
@@ -142,14 +142,14 @@ $$
 \int_0^\infty e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2}
 $$
 
-## Emoji
+## Emoji <Badge type="since" text="1.0.0" />
 
 Shortcodes render as emoji: :tada: :rocket: :warning:
 
-## Table of contents
+## Table of contents <Badge type="since" text="1.12.0" />
 
 [[toc]]
 
-## Links
+## Links <Badge type="since" text="1.0.0" />
 
 An [internal link](/guide/configuration), an [external one](https://vitepress.dev), and some `inline code`.

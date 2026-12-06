@@ -8,7 +8,7 @@ import { Callout, CardGrid } from '@frontfactory/vitepress-theme'
 
 `layout: blog` dans le frontmatter d'une page fonctionne parce que le thème enregistre un composant nommé `blog`. Voir [Blog](/guide/configuration#blog) (page en anglais).
 
-## Cartes
+## Cartes <Badge type="since" text="1.0.0" />
 
 <CardGrid :columns="2">
 <Card title="Jetons" link="/guide/configuration">
@@ -49,7 +49,7 @@ Props de `CardGrid` :
 |------|------|--------|-------------|
 | `columns` | `number \| string` | `2` | Nombre de colonnes. |
 
-## Entrées d'API
+## Entrées d'API <Badge type="since" text="1.0.0" />
 
 <Api name="refs()" kind="function" signature="refs($tokens, $namespace: null) => Map" since="5.0">
 
@@ -80,7 +80,7 @@ Props de `Api` :
 | `since` | `string` | — | Version dans laquelle le symbole est apparu. |
 | `deprecated` | `boolean` | — | Marque le symbole comme obsolète. |
 
-## Encadrés
+## Encadrés <Badge type="since" text="1.8.0" />
 
 La même note qu'un conteneur `::: tip`, pour les endroits qu'un conteneur ne peut pas atteindre — à l'intérieur d'un autre
 composant, ou avec un type lié à des données.
@@ -104,7 +104,7 @@ Props de `Callout` :
 | `type` | `string` | `'note'` | Parmi `tip`, `info`, `note`, `important`, `warning`, `danger`, `caution`. |
 | `title` | `string` | — | Libellé affiché au-dessus du texte ; par défaut, le type. |
 
-## Étapes
+## Étapes <Badge type="since" text="1.0.0" />
 
 <Steps>
 
@@ -114,7 +114,7 @@ Props de `Callout` :
 
 </Steps>
 
-## Onglets
+## Onglets <Badge type="since" text="1.8.0" />
 
 Les groupes qui partagent une `syncKey` changent ensemble, et le choix est mémorisé. Le Markdown à l'intérieur d'un `<Tab>`
 demande une ligne vide avant et après. Renseignez `ariaLabel` pour donner un nom accessible à la liste d'onglets.
@@ -166,7 +166,7 @@ Props de `Tab` :
 |------|------|--------|-------------|
 | `label` | `string` | requis | Texte de l'onglet ; c'est aussi la valeur partagée entre les groupes de même `syncKey`. |
 
-## Chronologie
+## Chronologie <Badge type="since" text="1.8.0" />
 
 Les titres des entrées sont des `<h3>` par défaut. Réglez `level` sur `<Timeline>` (de 2 à 6) pour suivre le plan de la page.
 
@@ -196,7 +196,7 @@ Props de `TimelineItem` :
 | `date` | `string` | — | Date ou période, affichée en petit libellé à chasse fixe au-dessus du titre. |
 | `title` | `string` | — | Titre de l'entrée. |
 
-## Arborescence
+## Arborescence <Badge type="since" text="1.8.0" />
 
 Une `/` finale ou des éléments imbriqués indiquent un dossier.
 
@@ -215,7 +215,7 @@ Une `/` finale ou des éléments imbriqués indiquent un dossier.
 
 </FileTree>
 
-## Badges
+## Badges <Badge type="since" text="1.0.0" />
 
 <Badge type="new" text="nouveau" /> <Badge type="beta" text="bêta" /> <Badge type="deprecated" text="obsolète" /> <Badge type="since" text="1.7.0" /> <Badge type="tip" text="astuce" />
 
@@ -228,6 +228,6 @@ Props de `Badge` :
 | `text` | `string` | — | Texte du badge ; pour `since`, la version. |
 | `type` | `string` | — | `tip`, `info`, `warning` et `danger` viennent de VitePress ; `new`, `beta`, `deprecated` et `since` du thème. |
 
-## Touches
+## Touches <Badge type="since" text="1.0.0" />
 
 <Kbd>⌘</Kbd> <Kbd>K</Kbd> ouvre la boîte de recherche.
