@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.13.1](https://github.com/front-factory/vitepress-theme/compare/v1.13.0...v1.13.1) (2026-12-06)
+
+### Bug Fixes
+
+* **styles:** drop inline code frame on api names and headings ([0a74a5b](https://github.com/front-factory/vitepress-theme/commit/0a74a5b9852905cbadfcc4a37357256618691a0a))
+
 ## [1.13.0](https://github.com/front-factory/vitepress-theme/compare/v1.12.0...v1.13.0) (2026-12-06)
 
 ### Features
