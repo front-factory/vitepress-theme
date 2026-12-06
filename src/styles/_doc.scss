@@ -223,6 +223,7 @@
         padding: 0.15em 0.35em;
         border-radius: #{mg.ref("radius-sm")};
         background: #{mg.ref("color-surface-alt")};
+        box-shadow: inset 0 0 0 #{mg.ref("rule-width")} #{mg.ref("color-rule-strong")};
         font-size: 0.8125em;
         color: #{mg.ref("color-ink")};
     }
