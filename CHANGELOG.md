@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.13.2](https://github.com/front-factory/vitepress-theme/compare/v1.13.1...v1.13.2) (2026-12-07)
+
+### Bug Fixes
+
+* **styles:** hide heading badges in the inline table of contents ([5506bfe](https://github.com/front-factory/vitepress-theme/commit/5506bfef8109a5ee7a542a5edd75b4a2474a169d))
+* **styles:** keep the aside column width off the sponsors card ([5b5f210](https://github.com/front-factory/vitepress-theme/commit/5b5f210072d79cfd8ac66541d3226e08a1f9c921))
+* **styles:** separate prev and next pager links ([788b881](https://github.com/front-factory/vitepress-theme/commit/788b881ff99226c22e4b01ad2276b29beb5a9fe5))
+
 ## [1.13.1](https://github.com/front-factory/vitepress-theme/compare/v1.13.0...v1.13.1) (2026-12-06)
 
 ### Bug Fixes
