@@ -42,7 +42,7 @@
     // squeezed by the text: it would spill out of the band, past the bar above it.
 
     @include bp.up("lg") {
-        .VPDoc .aside {
+        .VPDoc .container > .aside {
             flex: 0 0 auto;
             width: 16rem;
         }
