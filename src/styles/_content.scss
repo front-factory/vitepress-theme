@@ -112,6 +112,49 @@
         color: #{mg.ref("color-accent-contrast")};
     }
 
+    // Gradient or nothing, like rainbow, so it ignores the gradient flag. A near-black bar lit by
+    // two hues that follow the active preset and scheme, but are forced to a deep, vivid lightness
+    // (L 0.5) so the white text keeps at least 5.3:1 whichever scheme is active. The glows reuse the
+    // hues lighter and partly transparent; the dark veil on top keeps the text zone calm.
+    .ff-banner[data-variant="glow"] {
+        --ff-banner-cool: oklch(from #{mg.ref("color-accent")} 0.5 max(c, 0.12) h);
+        --ff-banner-warm: oklch(from #{mg.ref("color-warning")} 0.5 max(c, 0.12) h);
+        --ff-banner-cool-glow: oklch(from #{mg.ref("color-accent")} 0.62 max(c, 0.12) h / 0.4);
+        --ff-banner-warm-glow: oklch(from #{mg.ref("color-warning")} 0.62 max(c, 0.12) h / 0.4);
+
+        background-color: #111113;
+        background-image:
+            linear-gradient(in oklab 90deg, rgb(8 8 10 / 0.45), rgb(8 8 10 / 0.1) 50%, rgb(8 8 10 / 0.2)),
+            radial-gradient(in oklab 120% 220% at 8% 50%, var(--ff-banner-cool-glow), transparent 55%),
+            radial-gradient(in oklab 120% 220% at 80% 50%, var(--ff-banner-warm-glow), transparent 60%),
+            linear-gradient(
+                in oklab 90deg,
+                var(--ff-banner-cool) 0%,
+                var(--ff-banner-cool) 12%,
+                var(--ff-banner-warm) 88%,
+                var(--ff-banner-warm) 100%
+            );
+        font-family: #{mg.ref("font-mono")};
+        font-size: #{mg.ref("size-meta")};
+        text-transform: uppercase;
+        letter-spacing: #{mg.ref("tracking-label-tight")};
+        color: #fff;
+    }
+
+    .ff-banner[data-variant="glow"] .ff-banner-body {
+        font-size: inherit;
+    }
+
+    .ff-banner[data-variant="glow"] .ff-banner-cta {
+        padding: 0.125rem 0.5rem;
+        border-radius: #{mg.ref("radius-xs")};
+        background: rgb(0 0 0 / 0.45);
+        font-size: inherit;
+        letter-spacing: inherit;
+        text-decoration: none;
+        color: #fff;
+    }
+
     .ff-banner-icon {
         font-size: 1rem;
         line-height: 1;

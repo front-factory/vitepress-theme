@@ -12,9 +12,10 @@ export interface BannerConfig {
     /**
      * Colour the banner is built from. Defaults to `ink`, the theme's original flat bar.
      * `rainbow` strings the status hues together and is always a gradient.
+     * `glow` is a dark bar lit from the accent to the warning hue, in mono capitals, and is always a gradient.
      */
-    variant?: 'ink' | 'accent' | 'success' | 'warning' | 'danger' | 'rainbow'
-    /** Paint the background as a gradient toward the variant's colour instead of flat. Ignored by `rainbow`, which is always a gradient. */
+    variant?: 'ink' | 'accent' | 'success' | 'warning' | 'danger' | 'rainbow' | 'glow'
+    /** Paint the background as a gradient toward the variant's colour instead of flat. Ignored by `rainbow` and `glow`, which are always gradients. */
     gradient?: boolean
     /** Icon or emoji printed before the text, e.g. `'🎉'`. */
     icon?: string
@@ -281,7 +282,7 @@ export interface ThemeOptions {
     /** Numbers the sidebar sections 01, 02, 03. Defaults to `true`; set to `false` to hide them. */
     sidebarNumbers?: boolean
     /**
-     * Ready-made accent, in both schemes, instead of the default indigo. Set on `<html>` by an
+     * Ready-made accent, in both schemes, instead of the default aqua. Set on `<html>` by an
      * inline head script, so it paints from the first frame and reaches teleported overlays.
      */
     preset?: 'emerald' | 'crimson' | 'violet' | 'amber'
