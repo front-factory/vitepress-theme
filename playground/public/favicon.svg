@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
     <style>
-        .bottom { fill: #ebe7df; stroke: #d3cec4; }
-        .middle { fill: #f4f2ee; stroke: #d3cec4; }
-        .top { fill: #2745cf; stroke: #2745cf; }
+        .bottom { fill: #e9e6df; stroke: #cfcbc2; }
+        .middle { fill: #eeebe5; stroke: #cfcbc2; }
+        .top { fill: #1b6f75; stroke: #1b6f75; }
         @media (prefers-color-scheme: dark) {
-            .bottom { fill: #1a1917; stroke: #423e38; }
-            .middle { fill: #2a2723; stroke: #423e38; }
-            .top { fill: #94a8ff; stroke: #94a8ff; }
+            .bottom { fill: #1a1a18; stroke: #3d3b38; }
+            .middle { fill: #242321; stroke: #3d3b38; }
+            .top { fill: #85ced1; stroke: #85ced1; }
         }
     </style>
     <path class="bottom" stroke-width="1.5" stroke-linejoin="round" d="M16 15 30 23 16 31 2 23Z" />
