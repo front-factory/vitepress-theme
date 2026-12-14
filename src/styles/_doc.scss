@@ -482,6 +482,8 @@
     }
 
     .VPDocAsideSponsors .vp-sponsor.aside {
+        --vp-c-bg-soft: #{mg.ref("color-secondary")};
+
         border: #{mg.ref("rule-width")} solid #{mg.ref("color-rule")};
         border-radius: #{mg.ref("radius-md")};
     }

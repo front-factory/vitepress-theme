@@ -684,6 +684,8 @@
     }
 
     .ff-sponsors-grid.vp-sponsor {
+        --vp-c-bg-soft: #{mg.ref("color-secondary")};
+
         border-radius: #{mg.ref("radius-md")};
     }
 

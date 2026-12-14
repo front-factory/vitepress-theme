@@ -93,25 +93,30 @@ $scales: (
 // --------------------------------------------------------------------------------------------- //
 // Colour schemes
 //
-// Warm neutrals rather than the usual cool greys: the theme should read like printed paper, and
-// stay legible once the accent is swapped for a product colour.
+// A soft off-white base close to Pantone's 2026 Cloud Dancer, a soft dark scheme rather than pure
+// black, and one aqua accent after Pantone's 2027 Aqua Splash, deepened in the light scheme for
+// contrast: the theme should stay legible once the accent is swapped for a product colour.
+//
+// "secondary" is the 30 of a 60/30/10 split: a deeper neutral carrying the sponsor surfaces,
+// contrast by value, not hue.
 // --------------------------------------------------------------------------------------------- //
 
 $light: (
     "color": (
-        "paper": #fbfaf8,
-        "surface": #fff,
-        "surface-alt": #f4f2ee,
-        "ink": #1a1917,
-        "ink-muted": #55524c,
-        "ink-faint": #6b665e,
-        "rule": #e6e2da,
-        "rule-strong": #d3cec4,
-        "accent": #2745cf,
-        "accent-hover": #1b34a8,
+        "paper": #f3f1ec,
+        "surface": #fbfaf7,
+        "surface-alt": #eeebe5,
+        "secondary": #e9e6df,
+        "ink": #1b1a18,
+        "ink-muted": #4f4b45,
+        "ink-faint": #66625b,
+        "rule": #e2dfd8,
+        "rule-strong": #cfcbc2,
+        "accent": #1b6f75,
+        "accent-hover": #155a5f,
         "accent-contrast": #fff,
-        "accent-soft": rgb(39 69 207 / 0.09),
-        "accent-glow": rgb(39 69 207 / 0.16),
+        "accent-soft": rgb(27 111 117 / 0.09),
+        "accent-glow": rgb(27 111 117 / 0.16),
         "success": #1c7a52,
         "warning": #8a5a00,
         "danger": #b32835,
@@ -124,19 +129,20 @@ $light: (
 
 $dark: (
     "color": (
-        "paper": #121110,
-        "surface": #1a1917,
-        "surface-alt": #201e1b,
-        "ink": #ece9e3,
-        "ink-muted": #a5a099,
-        "ink-faint": #8f8a82,
-        "rule": #2c2a26,
-        "rule-strong": #423e38,
-        "accent": #94a8ff,
-        "accent-hover": #b5c2ff,
-        "accent-contrast": #101018,
-        "accent-soft": rgb(148 168 255 / 0.13),
-        "accent-glow": rgb(148 168 255 / 0.2),
+        "paper": #141413,
+        "surface": #1a1a18,
+        "surface-alt": #242321,
+        "secondary": #1f1e1c,
+        "ink": #ecebe6,
+        "ink-muted": #b8b4ac,
+        "ink-faint": #9a968e,
+        "rule": #2a2927,
+        "rule-strong": #3d3b38,
+        "accent": #85ced1,
+        "accent-hover": #a6dee0,
+        "accent-contrast": #0b1f20,
+        "accent-soft": rgb(133 206 209 / 0.13),
+        "accent-glow": rgb(133 206 209 / 0.2),
         "success": #4ac48b,
         "warning": #e0a942,
         "danger": #f0707f,
