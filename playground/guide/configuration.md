@@ -39,18 +39,52 @@ Banner text, hero title, tagline and quote, feature title and details, footer me
 
 Every value is a `--ff-*` custom property. Point the accent at your own colour and the whole site follows. For a ready-made accent instead, set `preset` to `emerald`, `crimson`, `violet` or `amber`; it is applied on `<html>` before the first paint.
 
+Load your stylesheet from the theme entry, after the theme:
+
+```ts
+// .vitepress/theme/index.ts
+import Theme from '@frontfactory/vitepress-theme'
+import './custom.css'
+
+export default Theme
+```
+
 ```css
-/* .vitepress/theme/custom.css, imported after the theme */
+/* .vitepress/theme/custom.css */
 :root {
     --ff-color-accent: #0071d7;
     --ff-color-accent-hover: #0058a8;
+    --ff-color-accent-contrast: #fff;
     --ff-color-accent-soft: rgb(0 113 215 / 9%);
+    --ff-color-accent-glow: rgb(0 113 215 / 16%);
 }
 
 .dark {
     --ff-color-accent: #58baff;
     --ff-color-accent-hover: #8ed0ff;
     --ff-color-accent-contrast: #06121e;
+    --ff-color-accent-soft: rgb(88 186 255 / 13%);
+    --ff-color-accent-glow: rgb(88 186 255 / 20%);
+}
+```
+
+::: warning
+A `preset` wins over an accent set on `:root`, because its selector, `:root[data-ff-preset]`, is more specific. Drop the preset when you set your own accent, or target `:root[data-ff-preset="…"]` instead.
+:::
+
+Neutrals are overridden the same way, per scheme. Keep the accent at 4.5:1 or more against `--ff-color-paper` and against `--ff-color-accent-contrast`; the presets are picked to that bar.
+
+```css
+:root {
+    --ff-color-paper: #fafaf8;
+    --ff-color-secondary: #ecebe6;
+    --ff-color-ink: #1a1a18;
+}
+
+.dark {
+    --ff-color-paper: #111110;
+    --ff-color-secondary: #1c1c1a;
+    --ff-color-ink: #ecebe6;
 }
 ```
 
@@ -58,28 +92,37 @@ Every value is a `--ff-*` custom property. Point the accent at your own colour a
 
 `dist/style.css` lists them all, grouped, at the top of the file.
 
-| Token | Role |
-| --- | --- |
-| `--ff-color-paper` | Page background |
-| `--ff-color-surface` | Raised surfaces: code, cards, keys |
-| `--ff-color-surface-alt` | Inline code, switches |
-| `--ff-color-ink` | Body text |
-| `--ff-color-ink-muted` | Secondary text |
-| `--ff-color-ink-faint` | Labels and metadata |
-| `--ff-color-rule` | Hairlines |
-| `--ff-color-rule-strong` | Emphasised rules and borders |
-| `--ff-color-accent` | The one brand colour |
-| `--ff-color-success` / `-warning` / `-danger` | Status colours |
-| `--ff-font-display` | Headings, titles, card and pager titles |
-| `--ff-font-mono` | Labels, metadata, code |
-| `--ff-size-hero` / `-h1` / `-h2` / `-h3` | Type scale |
-| `--ff-layout-content` | Reading measure |
-| `--ff-layout-wide` | Home and container width |
-| `--ff-radius-sm` / `-md` | Corner radii |
-| `--ff-rule-width` / `--ff-rule-accent-width` | Rule weights |
-| `--ff-hero-glow-opacity` | Hero light washes, `0` (off) by default |
-| `--ff-motion-duration` / `-slow` / `-enter` | Hover, slow and hero entrance timings |
-| `--ff-motion-ease` | Easing shared by every transition |
+The palette follows a 60/30/10 split. The paper is about 60 of the page; the secondary neutral is about 30, carrying the sponsor surfaces, so they stand out by value, not hue; the accent is about 10, kept for links, buttons and markers.
+
+| Token | Role | Light | Dark |
+| --- | --- | --- | --- |
+| `--ff-color-paper` | Page background | `#f3f1ec` | `#141413` |
+| `--ff-color-surface` | Raised panels: code blocks, cards, keys, hero panel, team members, back-to-top, search box | `#fbfaf7` | `#1a1a18` |
+| `--ff-color-surface-alt` | Inline code, switches, hover backgrounds | `#eeebe5` | `#242321` |
+| `--ff-color-secondary` | Sponsors | `#e9e6df` | `#1f1e1c` |
+| `--ff-color-ink` | Body text | `#1b1a18` | `#ecebe6` |
+| `--ff-color-ink-muted` | Secondary text | `#4f4b45` | `#b8b4ac` |
+| `--ff-color-ink-faint` | Labels and metadata | `#66625b` | `#9a968e` |
+| `--ff-color-rule` | Hairlines | `#e2dfd8` | `#2a2927` |
+| `--ff-color-rule-strong` | Emphasised rules and borders | `#cfcbc2` | `#3d3b38` |
+| `--ff-color-accent` | The one brand colour | `#1b6f75` | `#85ced1` |
+| `--ff-color-accent-hover` | Hover and pressed state | `#155a5f` | `#a6dee0` |
+| `--ff-color-accent-contrast` | Text on accent fills | `#fff` | `#0b1f20` |
+| `--ff-color-accent-soft` | Tinted washes, hover backgrounds | `rgb(27 111 117 / 9%)` | `rgb(133 206 209 / 13%)` |
+| `--ff-color-accent-glow` | Hero glow | `rgb(27 111 117 / 16%)` | `rgb(133 206 209 / 20%)` |
+| `--ff-color-success` | Status colour | `#1c7a52` | `#4ac48b` |
+| `--ff-color-warning` | Status colour | `#8a5a00` | `#e0a942` |
+| `--ff-color-danger` | Status colour | `#b32835` | `#f0707f` |
+| `--ff-font-display` | Headings, titles, card and pager titles | — | — |
+| `--ff-font-mono` | Labels, metadata, code | — | — |
+| `--ff-size-hero` / `-h1` / `-h2` / `-h3` | Type scale | — | — |
+| `--ff-layout-content` | Reading measure | — | — |
+| `--ff-layout-wide` | Home and container width | — | — |
+| `--ff-radius-sm` / `-md` | Corner radii | — | — |
+| `--ff-rule-width` / `--ff-rule-accent-width` | Rule weights | — | — |
+| `--ff-hero-glow-opacity` | Hero light washes, `0` (off) by default | — | — |
+| `--ff-motion-duration` / `-slow` / `-enter` | Hover, slow and hero entrance timings | — | — |
+| `--ff-motion-ease` | Easing shared by every transition | — | — |
 
 ### Fonts
 
@@ -125,7 +168,9 @@ banner: {
 }
 ```
 
-`variant` is `ink` (the flat default), `accent`, `success`, `warning`, `danger` or `rainbow`. `gradient: true` fades the bar toward a second shade; `rainbow` is always a gradient.
+`variant` is `ink` (the flat default), `accent`, `success`, `warning`, `danger`, `rainbow` or `glow` (a dark bar lit from the accent to the warning hue, in mono capitals). `gradient: true` fades the bar toward a second shade; `rainbow` and `glow` are always gradients.
+
+`glow` derives its two hues from `--ff-color-accent` and `--ff-color-warning`, so changing either recolours it, and uses CSS relative colour syntax (`oklch(from …)`). In a browser without it the bar falls back to its flat near-black base, with the same white text.
 
 ::: warning
 Changing `banner.id` brings the bar back for readers who dismissed the previous one. That is the point — reuse an id and it stays hidden.
