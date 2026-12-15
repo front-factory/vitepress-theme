@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.14.0](https://github.com/front-factory/vitepress-theme/compare/v1.13.2...v1.14.0) (2026-12-15)
+
+### Features
+
+* **banner:** add the glow variant ([6857dce](https://github.com/front-factory/vitepress-theme/commit/6857dce572442a8b187f93a6d9964bc2a601e1f1))
+* **styles:** adopt a Cloud Dancer palette with an aqua accent ([b0ea755](https://github.com/front-factory/vitepress-theme/commit/b0ea755201880bbb02147db3117e30d2eecb03dc))
+
 ## [1.13.2](https://github.com/front-factory/vitepress-theme/compare/v1.13.1...v1.13.2) (2026-12-07)
 
 ### Bug Fixes
