@@ -151,11 +151,12 @@
         position: absolute;
         z-index: -1;
         inset: 0;
-        background: linear-gradient(
-            160deg,
-            #{mg.ref("color-accent-soft")},
-            transparent 60%
-        );
+        background:
+            linear-gradient(
+                160deg,
+                #{mg.ref("color-accent-soft")},
+                transparent 60%
+            );
         opacity: 0;
         transition: opacity #{mg.ref("motion-duration-slow")} #{mg.ref("motion-ease")};
     }

@@ -17,11 +17,7 @@
 $scales: (
     "font": (
         "display": (inter, ui-sans-serif, system-ui, sans-serif),
-
-        /* The hero headline only. It borrows the mono the theme already speaks in its labels,*/
-        /* section numbers and install line, so the front page sounds like the tool it documents.*/
         "title": var(--vp-font-family-mono),
-
         "body": var(--vp-font-family-base),
         "mono": var(--vp-font-family-mono)
     ),
@@ -77,10 +73,6 @@ $scales: (
     "z": (
         "float": 20
     ),
-
-    /* The two washes of light behind the hero. Off by default: they are a house style, not a*/
-    /* structural part of the layout, and they read as noise under a headline that is already*/
-    /* carried by its type. A site opts in by setting this to 1, or to anything in between.*/
     "hero": (
         "glow-opacity": 0
     ),
@@ -126,7 +118,6 @@ $light: (
         "shadow-xl": rgb(0 0 0 / 0.12)
     )
 );
-
 $dark: (
     "color": (
         "paper": #141413,

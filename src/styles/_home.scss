@@ -60,11 +60,12 @@
 
         // closest-side keeps the wash from meeting the edge of its own box, which would show as a
         // seam once the hero clips it.
-        background: radial-gradient(
-            circle closest-side at 45% 45%,
-            #{mg.ref("color-accent-glow")},
-            transparent
-        );
+        background:
+            radial-gradient(
+                circle closest-side at 45% 45%,
+                #{mg.ref("color-accent-glow")},
+                transparent
+            );
         opacity: #{mg.ref("hero-glow-opacity")};
         pointer-events: none;
     }
@@ -74,11 +75,12 @@
         right: -20%;
         left: auto;
         width: min(50rem, 100%);
-        background: radial-gradient(
-            circle closest-side at 50% 50%,
-            #{mg.ref("color-accent-soft")},
-            transparent
-        );
+        background:
+            radial-gradient(
+                circle closest-side at 50% 50%,
+                #{mg.ref("color-accent-soft")},
+                transparent
+            );
     }
 
     .ff-hero-container {

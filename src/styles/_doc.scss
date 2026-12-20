@@ -12,8 +12,6 @@
 // home. Applying one band from 960px up is what keeps the sidebar, the text column, the outline and
 // the home content on the same two vertical lines.
 
-
-
 .ff-theme {
     @include bp.up("md") {
         .VPSidebar {
@@ -113,11 +111,12 @@
         border-top: #{mg.ref("rule-width")} solid #{mg.ref("color-rule")};
 
         // The section rule fades out to the right rather than cutting the page in two.
-        border-image: linear-gradient(
-            90deg,
-            #{mg.ref("color-rule-strong")},
-            transparent 85%
-        )
+        border-image:
+            linear-gradient(
+                90deg,
+                #{mg.ref("color-rule-strong")},
+                transparent 85%
+            )
             1;
         font-size: #{mg.ref("size-h2")};
         font-weight: 600;
