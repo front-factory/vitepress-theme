@@ -1,6 +1,9 @@
 import {
-    mkdir, readFile, writeFile 
+    mkdir,
+    readFile,
+    writeFile
 } from 'node:fs/promises';
+
 import { join, resolve } from 'node:path';
 import { ogOptions, ogSlug } from './pages.js';
 
@@ -67,13 +70,15 @@ function card({ siteTitle, title, description, family }) {
                 letterSpacing: -2,
                 color: ink
             }, title),
-            ...description ? [
-                el('div', {
-                    fontSize: 32,
-                    lineHeight: 1.4,
-                    color: muted
-                }, description.length > 140 ? `${description.slice(0, 137)}...` : description)
-            ] : []
+            ...description
+                ? [
+                    el('div', {
+                        fontSize: 32,
+                        lineHeight: 1.4,
+                        color: muted
+                    }, description.length > 140 ? `${description.slice(0, 137)}...` : description)
+                ]
+                : []
         ]),
         el('div', {
             display: 'flex',
@@ -106,6 +111,7 @@ function card({ siteTitle, title, description, family }) {
  */
 export async function generateOg(siteConfig, allPages) {
     const { fonts } = ogOptions(siteConfig);
+
     let satori;
     let Resvg;
 
@@ -127,6 +133,7 @@ export async function generateOg(siteConfig, allPages) {
         weight,
         style
     })));
+
     const { site } = siteConfig;
     const dir = join(siteConfig.outDir, 'og');
 

@@ -25,7 +25,8 @@ export function parseSource(source) {
         };
     }
 
-    const unquote = (value) => value.trim().replace(/^(['"])(.*)\1$/, '$2');
+    const unquote = value => value.trim().replace(/^(['"])(.*)\1$/, '$2');
+
     let list = null;
 
     for (const line of match[1].split(/\r?\n/)) {
@@ -45,7 +46,8 @@ export function parseSource(source) {
         }
 
         const [
-            , key,
+            ,
+            key,
             value
         ] = pair;
 
@@ -72,6 +74,7 @@ export function parseSource(source) {
  */
 export function pageUrl(siteConfig, page) {
     const rewritten = siteConfig.rewrites?.map?.[page] ?? page;
+
     let url = rewritten.replace(/\.md$/, '').replace(/(^|\/)index$/, '$1');
 
     if (url && !url.endsWith('/') && !siteConfig.cleanUrls) {

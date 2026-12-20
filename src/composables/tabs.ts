@@ -1,5 +1,11 @@
 import {
-    computed, onMounted, reactive, ref, toValue, watch, type MaybeRefOrGetter
+    computed,
+    onMounted,
+    reactive,
+    ref,
+    toValue,
+    watch,
+    type MaybeRefOrGetter
 } from 'vue';
 
 const STORAGE_PREFIX = 'ff-tabs:';
@@ -8,6 +14,7 @@ const STORAGE_PREFIX = 'ff-tabs:';
 // value; the `storage` event only fires in *other* documents, which is what keeps tabs open
 // side by side in agreement.
 const synced = reactive<Record<string, string>>({});
+
 let listening = false;
 
 function listen() {
@@ -94,12 +101,14 @@ export function useTabs(labels: MaybeRefOrGetter<string[]>, syncKey?: MaybeRefOr
     // and End jump to the ends, and selection follows focus. Bound on the `role="tablist"` element.
     function onKeydown(event: KeyboardEvent) {
         const count = toValue(labels).length;
+
         const targets: Record<string, number> = {
             ArrowRight: (active.value + 1) % count,
             ArrowLeft: (active.value - 1 + count) % count,
             Home: 0,
             End: count - 1
         };
+
         const next = targets[event.key];
 
         if (next === undefined) {

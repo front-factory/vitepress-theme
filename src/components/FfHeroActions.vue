@@ -3,7 +3,7 @@ import { isExternal, normalizeLink } from '../internal';
 import type { HeroAction } from './FfHero.vue';
 
 defineProps<{
-    actions: HeroAction[]
+    actions: HeroAction[];
 }>();
 
 // Like VPButton: an external link opens in a new tab and drops the referrer unless the action
@@ -26,19 +26,19 @@ function rel(action: HeroAction) {
 </script>
 
 <template>
-  <div class="ff-hero-actions">
-    <slot name="before" />
+    <div class="ff-hero-actions">
+        <slot name="before" />
 
-    <a
-      v-for="action in actions"
-      :key="action.link"
-      class="ff-btn"
-      :class="`ff-btn-${action.theme ?? 'brand'}`"
-      :href="normalizeLink(action.link)"
-      :target="target(action)"
-      :rel="rel(action)"
-    >
-      {{ action.text }}
-    </a>
-  </div>
+        <a
+            v-for="action in actions"
+            :key="action.link"
+            class="ff-btn"
+            :class="`ff-btn-${action.theme ?? 'brand'}`"
+            :href="normalizeLink(action.link)"
+            :target="target(action)"
+            :rel="rel(action)"
+        >
+            {{ action.text }}
+        </a>
+    </div>
 </template>

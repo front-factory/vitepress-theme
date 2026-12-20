@@ -10,11 +10,11 @@ const versions = computed(() => options.value.versions);
 </script>
 
 <template>
-  <VPFlyout
-    v-if="versions"
-    class="ff-version-switcher"
-    :button="versions.current"
-    :items="versions.items"
-    :label="`${labels.versionSwitcher} ${versions.current}`"
-  />
+    <VPFlyout
+        v-if="versions"
+        class="ff-version-switcher"
+        :button="versions.current"
+        :items="versions.items"
+        :label="`${labels.versionSwitcher} ${versions.current}`"
+    />
 </template>

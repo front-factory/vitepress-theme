@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const words = (list) => new Set(list.split(' '));
+const words = list => new Set(list.split(' '));
 
 const READ = words('status diff log show blame rev-parse ls-files ls-tree grep describe shortlog cat-file merge-base rev-list for-each-ref show-ref ls-remote fetch check-ignore check-attr check-ref-format diff-tree diff-index diff-files name-rev cherry range-diff whatchanged help version var count-objects verify-commit verify-tag');
 const ASK = words('push merge rebase');
@@ -25,12 +25,13 @@ const RANK = {
 };
 
 // Quoted text (commit messages) must not be read as commands.
-const strip = (command) => command.replace(/"(?:[^"\\]|\\.)*"|'[^']*'/g, '""');
+const strip = command => command.replace(/"(?:[^"\\]|\\.)*"|'[^']*'/g, '""');
 
 const UNKNOWN = {
     sub: '?',
     rest: ''
 };
+
 const MAX_DEPTH = 3;
 
 const VALUED_OPTIONS = new Set([
@@ -42,6 +43,7 @@ const VALUED_OPTIONS = new Set([
     '--super-prefix',
     '--config-env'
 ]);
+
 const SHELL_ARG = '("(?:[^"\\\\]|\\\\.)*"|\'[^\']*\'|[^;&|\\n]+)';
 
 // Heredoc bodies are data, not commands: cut them out before any parsing.
@@ -57,6 +59,7 @@ function heredocs(command) {
             depth: 0
         }
     ];
+
     let text = '';
 
     for (let i = 0; i < command.length; i++) {
@@ -133,7 +136,8 @@ function heredocs(command) {
             }
         } else if (char === '<' && command[i + 1] === '<' && command[i - 1] !== '<' && command[i + 2] !== '<') {
             const [
-                , dash,
+                ,
+                dash,
                 quote,
                 word
             ] = command.slice(i + 2).match(/^(-?)[ \t]*(["']?)([\w-]+)\2/) ?? [];
@@ -174,7 +178,8 @@ function substitutions(command) {
     }
 
     for (const [
-        , inner
+        ,
+        inner
     ] of bare.matchAll(/`([^`]*)`/g)) {
         texts.push(inner);
     }
@@ -185,10 +190,11 @@ function substitutions(command) {
 // Text run by `$(...)`, backticks, `sh -c` and `eval`, taken before strip() blanks quotes.
 function nestedTexts(command) {
     const texts = substitutions(command);
-    const unquote = (arg) => (/^["']/.test(arg) ? arg.slice(1, -1).replace(/\\"/g, '"') : arg);
+    const unquote = arg => (/^["']/.test(arg) ? arg.slice(1, -1).replace(/\\"/g, '"') : arg);
 
     for (const [
-        , arg
+        ,
+        arg
     ] of command.matchAll(new RegExp(`\\b(?:(?:ba|z|da)?sh\\s+(?:-\\w+\\s+)*-\\w*c|eval)\\s+${SHELL_ARG}`, 'g'))) {
         texts.push(unquote(arg));
     }
@@ -199,6 +205,7 @@ function nestedTexts(command) {
 // Skips the global options (`-C <path>`, `-c k=v`, `--no-pager`...) to find the subcommand.
 function parseGit(text) {
     const tokens = text.trim().split(/\s+/).filter(Boolean);
+
     let i = 0;
 
     while (i < tokens.length && tokens[i].startsWith('-')) {
@@ -235,9 +242,11 @@ function gitSegment(segment) {
 
 function gitCommands(command, depth = 0) {
     if (depth > MAX_DEPTH) {
-        return /\bgit\b/.test(command) ? [
-            UNKNOWN
-        ] : [];
+        return /\bgit\b/.test(command)
+            ? [
+                UNKNOWN
+            ]
+            : [];
     }
 
     const { text, bodies } = heredocs(command);
@@ -245,14 +254,15 @@ function gitCommands(command, depth = 0) {
     const nested = [
         ...nestedTexts(text),
         ...bodies.flatMap(substitutions)
-    ].flatMap((nestedText) => gitCommands(nestedText, depth + 1));
+    ].flatMap(nestedText => gitCommands(nestedText, depth + 1));
 
     const direct = strip(text)
         .split(/&&|\|\||;|\||\n|[()]|(?<![>&<])&(?![>&])/)
         .map(gitSegment)
         .filter(Boolean)
         .map(([
-            , args
+            ,
+            args
         ]) => parseGit(args ?? ''))
         .filter(Boolean);
 
@@ -273,6 +283,7 @@ function configWrites(rest) {
         '--type',
         '--default'
     ]);
+
     const positional = [];
 
     for (let i = 0; i < tokens.length; i++) {
@@ -283,12 +294,12 @@ function configWrites(rest) {
         }
     }
 
-    if (tokens.some((token) => /^(--unset(-all)?|--add|--replace-all|--edit|-e|--rename-section|--remove-section)$/.test(token))
+    if (tokens.some(token => /^(--unset(-all)?|--add|--replace-all|--edit|-e|--rename-section|--remove-section)$/.test(token))
         || /^(set|unset|edit|rename-section|remove-section)$/.test(positional[0] ?? '')) {
         return true;
     }
 
-    if (tokens.some((token) => /^(--get[\w-]*|--list|-l)$/.test(token)) || /^(get|list)$/.test(positional[0] ?? '')) {
+    if (tokens.some(token => /^(--get[\w-]*|--list|-l)$/.test(token)) || /^(get|list)$/.test(positional[0] ?? '')) {
         return false;
     }
 
@@ -299,15 +310,15 @@ function configWrites(rest) {
 function symbolicRefWrites(rest) {
     const tokens = rest.split(/\s+/).filter(Boolean);
 
-    return tokens.some((token) => token.startsWith('-') && !/^(-q|--quiet|--short|--recurse|--no-recurse)$/.test(token))
-        || tokens.filter((token) => !token.startsWith('-')).length !== 1;
+    return tokens.some(token => token.startsWith('-') && !/^(-q|--quiet|--short|--recurse|--no-recurse)$/.test(token))
+        || tokens.filter(token => !token.startsWith('-')).length !== 1;
 }
 
 // True when `rest` holds one of the flags (a regex source), as a whole word.
 const flag = (rest, names, end = '\\s|$') => new RegExp(`(^|\\s)(${names})(${end})`).test(rest);
 
 // `rest` without the separate-token value of `--sort <key>` / `--format <fmt>`, which is not a name.
-const withoutListValues = (rest) => rest.replace(/(^|\s)--(sort|format)\s+\S+/g, '$1');
+const withoutListValues = rest => rest.replace(/(^|\s)--(sort|format)\s+\S+/g, '$1');
 
 // Subcommands read when their arguments match; any other form is a write.
 const READ_FORMS = {
@@ -380,12 +391,14 @@ function branchesAfter({ sub, rest }, branches) {
     }
 
     const tokens = rest.split(/\s+/).filter(Boolean);
-    const create = tokens.findIndex((token) => (sub === 'switch' ? /^(-[cC]|--(force-)?create|--orphan)$/ : /^(-[bB]|--orphan)$/).test(token));
+    const create = tokens.findIndex(token => (sub === 'switch' ? /^(-[cC]|--(force-)?create|--orphan)$/ : /^(-[bB]|--orphan)$/).test(token));
     const name = tokens[create + 1] ?? '';
 
-    return create === -1 || /^$|^-|[$`"'*?[\\]/.test(name) ? null : [
-        name
-    ];
+    return create === -1 || /^$|^-|[$`"'*?[\\]/.test(name)
+        ? null
+        : [
+            name
+        ];
 }
 
 export function decide({ command, agent, branch: initial, protectedBranches }) {
@@ -416,7 +429,7 @@ export function decide({ command, agent, branch: initial, protectedBranches }) {
 
     for (const git of found) {
         const here = branches;
-        const hit = here?.find((name) => protectedBranches?.includes(name));
+        const hit = here?.find(name => protectedBranches?.includes(name));
 
         branches = branchesAfter(git, branches);
 

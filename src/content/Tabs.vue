@@ -1,15 +1,20 @@
 <script setup lang="ts">
 import {
-    Fragment, onBeforeUpdate, useId, useSlots, type VNode
+    Fragment,
+    onBeforeUpdate,
+    useId,
+    useSlots,
+    type VNode
 } from 'vue';
+
 import Tab from './Tab.vue';
 import { useTabs } from '../composables/tabs';
 
 const props = defineProps<{
     /** Groups sharing a key switch together, and the choice is remembered across visits. */
-    syncKey?: string
+    syncKey?: string;
     /** Accessible name of the tab list. */
-    ariaLabel?: string
+    ariaLabel?: string;
 }>();
 
 const slots = useSlots();
@@ -23,9 +28,11 @@ function collect(nodes: VNode[]): VNode[] {
             return collect(node.children as VNode[]);
         }
 
-        return node.type === Tab ? [
-            node
-        ] : [];
+        return node.type === Tab
+            ? [
+                node
+            ]
+            : [];
     });
 }
 
@@ -40,7 +47,7 @@ onBeforeUpdate(() => {
 });
 
 function labelsOf(nodes: VNode[]) {
-    return nodes.map((node) => String(node.props?.label ?? ''));
+    return nodes.map(node => String(node.props?.label ?? ''));
 }
 
 function panels(): VNode[] {
@@ -58,41 +65,41 @@ const { active, select, onKeydown } = useTabs(
 </script>
 
 <template>
-  <div class="ff-tabs">
-    <div
-      class="ff-tabs-list"
-      role="tablist"
-      :aria-label="ariaLabel"
-      @keydown="onKeydown"
-    >
-      <button
-        v-for="(label, index) in labels()"
-        :id="`${id}-tab-${index}`"
-        :key="index"
-        type="button"
-        role="tab"
-        class="ff-tabs-tab"
-        :class="{ active: index === active }"
-        :aria-selected="index === active"
-        :aria-controls="`${id}-panel-${index}`"
-        :tabindex="index === active ? 0 : -1"
-        @click="select(index)"
-      >
-        {{ label }}
-      </button>
-    </div>
+    <div class="ff-tabs">
+        <div
+            class="ff-tabs-list"
+            role="tablist"
+            :aria-label="ariaLabel"
+            @keydown="onKeydown"
+        >
+            <button
+                v-for="(label, index) in labels()"
+                :id="`${id}-tab-${index}`"
+                :key="index"
+                type="button"
+                role="tab"
+                class="ff-tabs-tab"
+                :class="{ active: index === active }"
+                :aria-selected="index === active"
+                :aria-controls="`${id}-panel-${index}`"
+                :tabindex="index === active ? 0 : -1"
+                @click="select(index)"
+            >
+                {{ label }}
+            </button>
+        </div>
 
-    <div
-      v-for="(panel, index) in panels()"
-      v-show="index === active"
-      :id="`${id}-panel-${index}`"
-      :key="index"
-      class="ff-tabs-panel"
-      role="tabpanel"
-      :aria-labelledby="`${id}-tab-${index}`"
-      tabindex="0"
-    >
-      <component :is="panel" />
+        <div
+            v-for="(panel, index) in panels()"
+            v-show="index === active"
+            :id="`${id}-panel-${index}`"
+            :key="index"
+            class="ff-tabs-panel"
+            role="tabpanel"
+            :aria-labelledby="`${id}-tab-${index}`"
+            tabindex="0"
+        >
+            <component :is="panel" />
+        </div>
     </div>
-  </div>
 </template>

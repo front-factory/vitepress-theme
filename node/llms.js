@@ -16,6 +16,7 @@ export async function generateLlms(siteConfig, allPages) {
 
     const index = pages.map(({ url, title: name, description: summary }) =>
         `- [${name}](${hostname}${url})${summary ? `: ${summary}` : ''}`);
+
     const full = pages.map(({ url, title: name, body }) =>
         `${/^#\s/.test(body) ? '' : `# ${name}\n\n`}Source: ${hostname}${url}\n\n${body}`);
 

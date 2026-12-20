@@ -38,9 +38,11 @@ export function isPostPath(dir, path, date) {
  * @returns {T | null}
  */
 export function resolveAuthor(authors, value) {
-    return value ? authors[value] ?? {
-        name: value
-    } : null;
+    return value
+        ? authors[value] ?? {
+            name: value
+        }
+        : null;
 }
 
 /**
@@ -59,7 +61,9 @@ export function firstHeading(body) {
  * @returns {unknown[]}
  */
 export function toTags(value) {
-    return Array.isArray(value) ? [
-        ...new Set(value)
-    ] : [];
+    return Array.isArray(value)
+        ? [
+            ...new Set(value)
+        ]
+        : [];
 }

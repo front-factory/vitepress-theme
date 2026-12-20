@@ -55,6 +55,7 @@ export function useLabels() {
 
     return computed<Required<ThemeLabels>>(() => {
         const overrides = options.value.labels ?? {};
+
         const labels = {
             ...defaultLabels
         };

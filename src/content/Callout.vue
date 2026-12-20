@@ -4,9 +4,9 @@
 // title bound to data.
 withDefaults(defineProps<{
     /** One of the container types: `tip`, `info`, `note`, `important`, `warning`, `danger`, `caution`. */
-    type?: string
+    type?: string;
     /** Label printed above the text. Defaults to the type, like a container. */
-    title?: string
+    title?: string;
 }>(), {
     type: 'note',
     title: undefined
@@ -14,14 +14,14 @@ withDefaults(defineProps<{
 </script>
 
 <template>
-  <div
-    class="custom-block"
-    :class="type"
-  >
-    <p class="custom-block-title">
-      {{ title ?? type }}
-    </p>
+    <div
+        class="custom-block"
+        :class="type"
+    >
+        <p class="custom-block-title">
+            {{ title ?? type }}
+        </p>
 
-    <slot />
-  </div>
+        <slot />
+    </div>
 </template>

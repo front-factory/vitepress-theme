@@ -25,51 +25,51 @@ const owned = [
 ];
 
 const slots = useSlots();
-const forwarded = () => Object.keys(slots).filter((name) => !owned.includes(name));
+const forwarded = () => Object.keys(slots).filter(name => !owned.includes(name));
 </script>
 
 <template>
-  <div
-    class="ff-theme"
-    :data-nav-order="options.navOrder ?? 'menu-first'"
-    :data-nav-sticky="options.navSticky === false ? 'false' : 'true'"
-    :data-sidebar-numbers="options.sidebarNumbers === false ? 'off' : undefined"
-    :data-layout="frontmatter.wide === true ? 'wide' : undefined"
-  >
-    <Layout>
-      <template #layout-top>
-        <FfProgress />
-        <FfBanner />
-        <slot name="layout-top" />
-      </template>
+    <div
+        class="ff-theme"
+        :data-nav-order="options.navOrder ?? 'menu-first'"
+        :data-nav-sticky="options.navSticky === false ? 'false' : 'true'"
+        :data-sidebar-numbers="options.sidebarNumbers === false ? 'off' : undefined"
+        :data-layout="frontmatter.wide === true ? 'wide' : undefined"
+    >
+        <Layout>
+            <template #layout-top>
+                <FfProgress />
+                <FfBanner />
+                <slot name="layout-top" />
+            </template>
 
-      <template #doc-before>
-        <FfDocMeta />
-        <FfPost />
-        <slot name="doc-before" />
-      </template>
+            <template #doc-before>
+                <FfDocMeta />
+                <FfPost />
+                <slot name="doc-before" />
+            </template>
 
-      <template #doc-footer-before>
-        <FfFeedback />
-        <slot name="doc-footer-before" />
-      </template>
+            <template #doc-footer-before>
+                <FfFeedback />
+                <slot name="doc-footer-before" />
+            </template>
 
-      <template #layout-bottom>
-        <slot name="layout-bottom" />
-        <FfBackToTop />
-        <FfCopyStatus />
-      </template>
+            <template #layout-bottom>
+                <slot name="layout-bottom" />
+                <FfBackToTop />
+                <FfCopyStatus />
+            </template>
 
-      <template
-        v-for="name in forwarded()"
-        :key="name"
-        #[name]="data"
-      >
-        <slot
-          :name="name"
-          v-bind="data ?? {}"
-        />
-      </template>
-    </Layout>
-  </div>
+            <template
+                v-for="name in forwarded()"
+                :key="name"
+                #[name]="data"
+            >
+                <slot
+                    :name="name"
+                    v-bind="data ?? {}"
+                />
+            </template>
+        </Layout>
+    </div>
 </template>

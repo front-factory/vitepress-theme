@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import {
-    computed, onMounted, onUnmounted 
+    computed,
+    onMounted,
+    onUnmounted
 } from 'vue';
+
 import { useLabels } from '../composables/options';
 import { useTransientFlag } from '../composables/transient';
 
@@ -49,8 +52,8 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <span
-    class="visually-hidden"
-    aria-live="polite"
-  >{{ message }}</span>
+    <span
+        class="visually-hidden"
+        aria-live="polite"
+    >{{ message }}</span>
 </template>

@@ -7,31 +7,31 @@ const level = inject(TIMELINE_LEVEL, ref(3));
 
 defineProps<{
     /** Date or period, printed as a small monospaced label above the title. */
-    date?: string
+    date?: string;
     /** Heading of the entry. */
-    title?: string
+    title?: string;
 }>();
 </script>
 
 <template>
-  <section class="ff-timeline-item">
-    <p
-      v-if="date"
-      class="ff-timeline-date ff-label"
-    >
-      {{ date }}
-    </p>
+    <section class="ff-timeline-item">
+        <p
+            v-if="date"
+            class="ff-timeline-date ff-label"
+        >
+            {{ date }}
+        </p>
 
-    <component
-      :is="`h${level}`"
-      v-if="title"
-      class="ff-timeline-title"
-    >
-      {{ title }}
-    </component>
+        <component
+            :is="`h${level}`"
+            v-if="title"
+            class="ff-timeline-title"
+        >
+            {{ title }}
+        </component>
 
-    <div class="ff-timeline-body">
-      <slot />
-    </div>
-  </section>
+        <div class="ff-timeline-body">
+            <slot />
+        </div>
+    </section>
 </template>

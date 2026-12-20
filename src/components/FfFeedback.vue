@@ -1,7 +1,11 @@
 <script setup lang="ts">
 import {
-    computed, nextTick, ref, watch
+    computed,
+    nextTick,
+    ref,
+    watch
 } from 'vue';
+
 import { useData } from 'vitepress';
 import { useLabels, useThemeOptions } from '../composables/options';
 import { resolveOption } from '../../node/options.js';
@@ -48,44 +52,44 @@ function vote(value: 'yes' | 'no') {
 </script>
 
 <template>
-  <div
-    v-if="config"
-    class="ff-feedback"
-  >
-    <p
-      v-if="!voted"
-      class="ff-feedback-question ff-label"
-    >
-      {{ question }}
-    </p>
-
     <div
-      v-if="!voted"
-      class="ff-feedback-actions"
+        v-if="config"
+        class="ff-feedback"
     >
-      <button
-        type="button"
-        class="ff-feedback-button ff-label"
-        @click="vote('yes')"
-      >
-        {{ labels.feedbackYes }}
-      </button>
-      <button
-        type="button"
-        class="ff-feedback-button ff-label"
-        @click="vote('no')"
-      >
-        {{ labels.feedbackNo }}
-      </button>
-    </div>
+        <p
+            v-if="!voted"
+            class="ff-feedback-question ff-label"
+        >
+            {{ question }}
+        </p>
 
-    <p
-      ref="thanks"
-      class="ff-feedback-thanks ff-label"
-      tabindex="-1"
-      aria-live="polite"
-    >
-      {{ voted ? labels.feedbackThanks : '' }}
-    </p>
-  </div>
+        <div
+            v-if="!voted"
+            class="ff-feedback-actions"
+        >
+            <button
+                type="button"
+                class="ff-feedback-button ff-label"
+                @click="vote('yes')"
+            >
+                {{ labels.feedbackYes }}
+            </button>
+            <button
+                type="button"
+                class="ff-feedback-button ff-label"
+                @click="vote('no')"
+            >
+                {{ labels.feedbackNo }}
+            </button>
+        </div>
+
+        <p
+            ref="thanks"
+            class="ff-feedback-thanks ff-label"
+            tabindex="-1"
+            aria-live="polite"
+        >
+            {{ voted ? labels.feedbackThanks : '' }}
+        </p>
+    </div>
 </template>

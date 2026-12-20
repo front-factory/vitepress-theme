@@ -1,8 +1,13 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+
 import {
-    blogDir, isPostPath, resolveAuthor, toTags
+    blogDir,
+    isPostPath,
+    resolveAuthor,
+    toTags
 } from './blog.js';
+
 import { resolveOption } from './options.js';
 import { requireHostname } from './pages.js';
 
@@ -31,6 +36,7 @@ export async function generateRss(siteConfig, allPages) {
     const authors = ff.blog.authors ?? {};
     const dir = blogDir(ff);
     const site = `${hostname}${base}`;
+
     const feed = new Feed({
         title,
         description,
@@ -56,10 +62,12 @@ export async function generateRss(siteConfig, allPages) {
             link: `${hostname}${url}`,
             description: data.excerpt,
             date: new Date(data.date),
-            author: author ? [
-                author
-            ] : undefined,
-            category: toTags(data.tags).map((tag) => ({
+            author: author
+                ? [
+                    author
+                ]
+                : undefined,
+            category: toTags(data.tags).map(tag => ({
                 name: tag
             }))
         });

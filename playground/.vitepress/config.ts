@@ -26,21 +26,21 @@ export default defineConfig<ThemeConfig>({
             'meta',
             {
                 name: 'theme-color',
-                content: '#fbfaf8' 
+                content: '#fbfaf8'
             }
         ],
         [
             'meta',
             {
                 property: 'og:type',
-                content: 'website' 
+                content: 'website'
             }
         ],
         [
             'meta',
             {
                 property: 'og:site_name',
-                content: 'Front Factory' 
+                content: 'Front Factory'
             }
         ]
     ],
@@ -164,7 +164,9 @@ export default defineConfig<ThemeConfig>({
     transformPageData(pageData, ctx) {
         if (pageData.frontmatter.layout === 'home') {
             const versionRow = pageData.frontmatter.hero?.meta?.find(
-                (row: { label: string }) => row.label === 'Version'
+                (row: {
+                    label: string;
+                }) => row.label === 'Version'
             );
 
             if (versionRow) {
@@ -180,7 +182,7 @@ export default defineConfig<ThemeConfig>({
             dark: '/logo-dark.svg'
         },
         search: {
-            provider: 'local' 
+            provider: 'local'
         },
         editLink: {
             pattern: 'https://example.com/edit/:path',
@@ -236,11 +238,11 @@ export default defineConfig<ThemeConfig>({
                     items: [
                         {
                             text: 'Getting started',
-                            link: '/guide/getting-started' 
+                            link: '/guide/getting-started'
                         },
                         {
                             text: 'Configuration',
-                            link: '/guide/configuration' 
+                            link: '/guide/configuration'
                         }
                     ]
                 },
@@ -281,15 +283,15 @@ export default defineConfig<ThemeConfig>({
         socialLinks: [
             {
                 icon: 'github',
-                link: 'https://github.com' 
+                link: 'https://github.com'
             },
             {
                 icon: 'bluesky',
-                link: 'https://bsky.app' 
+                link: 'https://bsky.app'
             },
             {
                 icon: 'x',
-                link: 'https://x.com' 
+                link: 'https://x.com'
             }
         ],
         footer: {
@@ -352,11 +354,11 @@ export default defineConfig<ThemeConfig>({
                     items: [
                         {
                             text: 'Getting started',
-                            link: '/guide/getting-started' 
+                            link: '/guide/getting-started'
                         },
                         {
                             text: 'Configuration',
-                            link: '/guide/configuration' 
+                            link: '/guide/configuration'
                         }
                     ]
                 },
@@ -365,11 +367,11 @@ export default defineConfig<ThemeConfig>({
                     items: [
                         {
                             text: 'GitHub',
-                            link: 'https://github.com' 
+                            link: 'https://github.com'
                         },
                         {
                             text: 'Changelog',
-                            link: 'https://github.com' 
+                            link: 'https://github.com'
                         }
                     ]
                 }

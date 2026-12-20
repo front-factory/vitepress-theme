@@ -24,11 +24,13 @@ export function resolvePageActions(ff) {
     return {
         markdown: all || !!config.copyMarkdown || ff?.copyMarkdown === true,
         link: all || ff?.pageActions === undefined || !!config.copyLink,
-        share: all ? [
-            ...NETWORKS
-        ] : [
-            ...(config.share ?? [])
-        ],
+        share: all
+            ? [
+                ...NETWORKS
+            ]
+            : [
+                ...(config.share ?? [])
+            ],
         instance: config.mastodonInstance ?? 'mastodon.social'
     };
 }

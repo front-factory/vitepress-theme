@@ -1,7 +1,14 @@
 <script setup lang="ts">
 import {
-    Comment, computed, Fragment, onBeforeUpdate, Text, useSlots, type VNode
+    Comment,
+    computed,
+    Fragment,
+    onBeforeUpdate,
+    Text,
+    useSlots,
+    type VNode
 } from 'vue';
+
 import { useData } from 'vitepress';
 import { VPImage } from '../internal';
 import FfHeroActions from './FfHeroActions.vue';
@@ -10,19 +17,19 @@ import type { HeroExtras, HeroMetaItem } from '../types';
 import type { DefaultTheme } from 'vitepress/theme';
 
 export interface HeroAction {
-    theme?: 'brand' | 'alt'
-    text: string
-    link: string
-    target?: string
-    rel?: string
+    theme?: 'brand' | 'alt';
+    text: string;
+    link: string;
+    target?: string;
+    rel?: string;
 }
 
 const props = defineProps<{
-    name?: string
-    text?: string
-    tagline?: string
-    image?: DefaultTheme.ThemeableImage
-    actions?: HeroAction[]
+    name?: string;
+    text?: string;
+    tagline?: string;
+    image?: DefaultTheme.ThemeableImage;
+    actions?: HeroAction[];
 }>();
 
 const { frontmatter } = useData();
@@ -94,124 +101,124 @@ function hasInlineCommand() {
 </script>
 
 <template>
-  <div
-    class="VPHero ff-hero"
-    :class="{ 'has-image': hasImage(), 'has-panel': hasPanel() }"
-  >
-    <span
-      class="ff-hero-glow"
-      aria-hidden="true"
-    />
-    <span
-      class="ff-hero-glow ff-hero-glow-far"
-      aria-hidden="true"
-    />
-
-    <div class="ff-hero-container">
-      <div class="ff-hero-main">
-        <slot name="home-hero-info-before" />
-
-        <slot name="home-hero-info">
-          <p
-            v-if="name"
-            class="ff-hero-kicker ff-label"
-            v-html="name"
-          />
-
-          <h1
-            v-if="text"
-            class="ff-hero-title ff-display"
-            v-html="text"
-          />
-
-          <p
-            v-if="tagline"
-            class="ff-hero-tagline"
-            v-html="tagline"
-          />
-
-          <blockquote
-            v-if="quote && !hasInlineCommand()"
-            class="ff-hero-quote"
-            v-html="quote"
-          />
-        </slot>
-
-        <slot name="home-hero-info-after" />
-
-        <FfHeroActions
-          v-if="hasActions && !hasPanel()"
-          :actions="actions!"
-        >
-          <template #before>
-            <slot name="home-hero-actions-before-actions" />
-          </template>
-        </FfHeroActions>
-
-        <slot name="home-hero-actions-after" />
-
-        <FfHeroCommand
-          v-if="hasInlineCommand()"
-          :command="command!"
-          bare
-          class="ff-hero-panel ff-hero-panel-inline ff-hero-panel-bare"
-        />
-
-        <blockquote
-          v-if="quote && hasInlineCommand()"
-          class="ff-hero-quote"
-          v-html="quote"
-        />
-      </div>
-
-      <div
-        v-if="hasImage()"
-        class="ff-hero-image"
-      >
-        <slot name="home-hero-image">
-          <VPImage
-            v-if="image"
-            class="ff-hero-image-src"
-            :image="image"
-          />
-        </slot>
-      </div>
-
-      <div
-        v-else-if="hasPanel()"
-        class="ff-hero-panel"
-        :class="{ 'ff-hero-panel-bare': !hasActions }"
-      >
-        <FfHeroCommand
-          :command="command!"
-          :bare="!hasActions"
-        />
-
-        <FfHeroActions
-          v-if="hasActions"
-          :actions="actions!"
-        >
-          <template #before>
-            <slot name="home-hero-actions-before-actions" />
-          </template>
-        </FfHeroActions>
-      </div>
-    </div>
-
-    <dl
-      v-if="meta.length"
-      class="ff-hero-meta"
+    <div
+        class="VPHero ff-hero"
+        :class="{ 'has-image': hasImage(), 'has-panel': hasPanel() }"
     >
-      <div
-        v-for="(item, index) in meta"
-        :key="`${index}-${item.label}`"
-        class="ff-hero-meta-item"
-      >
-        <dt class="ff-label">
-          {{ item.label }}
-        </dt>
-        <dd>{{ item.value }}</dd>
-      </div>
-    </dl>
-  </div>
+        <span
+            class="ff-hero-glow"
+            aria-hidden="true"
+        />
+        <span
+            class="ff-hero-glow ff-hero-glow-far"
+            aria-hidden="true"
+        />
+
+        <div class="ff-hero-container">
+            <div class="ff-hero-main">
+                <slot name="home-hero-info-before" />
+
+                <slot name="home-hero-info">
+                    <p
+                        v-if="name"
+                        class="ff-hero-kicker ff-label"
+                        v-html="name"
+                    />
+
+                    <h1
+                        v-if="text"
+                        class="ff-hero-title ff-display"
+                        v-html="text"
+                    />
+
+                    <p
+                        v-if="tagline"
+                        class="ff-hero-tagline"
+                        v-html="tagline"
+                    />
+
+                    <blockquote
+                        v-if="quote && !hasInlineCommand()"
+                        class="ff-hero-quote"
+                        v-html="quote"
+                    />
+                </slot>
+
+                <slot name="home-hero-info-after" />
+
+                <FfHeroActions
+                    v-if="hasActions && !hasPanel()"
+                    :actions="actions!"
+                >
+                    <template #before>
+                        <slot name="home-hero-actions-before-actions" />
+                    </template>
+                </FfHeroActions>
+
+                <slot name="home-hero-actions-after" />
+
+                <FfHeroCommand
+                    v-if="hasInlineCommand()"
+                    :command="command!"
+                    bare
+                    class="ff-hero-panel ff-hero-panel-inline ff-hero-panel-bare"
+                />
+
+                <blockquote
+                    v-if="quote && hasInlineCommand()"
+                    class="ff-hero-quote"
+                    v-html="quote"
+                />
+            </div>
+
+            <div
+                v-if="hasImage()"
+                class="ff-hero-image"
+            >
+                <slot name="home-hero-image">
+                    <VPImage
+                        v-if="image"
+                        class="ff-hero-image-src"
+                        :image="image"
+                    />
+                </slot>
+            </div>
+
+            <div
+                v-else-if="hasPanel()"
+                class="ff-hero-panel"
+                :class="{ 'ff-hero-panel-bare': !hasActions }"
+            >
+                <FfHeroCommand
+                    :command="command!"
+                    :bare="!hasActions"
+                />
+
+                <FfHeroActions
+                    v-if="hasActions"
+                    :actions="actions!"
+                >
+                    <template #before>
+                        <slot name="home-hero-actions-before-actions" />
+                    </template>
+                </FfHeroActions>
+            </div>
+        </div>
+
+        <dl
+            v-if="meta.length"
+            class="ff-hero-meta"
+        >
+            <div
+                v-for="(item, index) in meta"
+                :key="`${index}-${item.label}`"
+                class="ff-hero-meta-item"
+            >
+                <dt class="ff-label">
+                    {{ item.label }}
+                </dt>
+                <dd>{{ item.value }}</dd>
+            </div>
+        </dl>
+    </div>
 </template>

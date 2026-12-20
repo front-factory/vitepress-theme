@@ -46,6 +46,7 @@ function featureLine(root, name) {
         const heading = lines.findIndex(line => line.trim() === '## Goal');
         const goal = heading < 0 ? undefined : lines.slice(heading + 1).find(line => line.trim());
         const step = lines.find(line => line.startsWith('- [ ]'));
+
         let text = `Feature file: .claude/context/features/${file}.`;
 
         if (goal && !goal.startsWith('#')) {
@@ -66,7 +67,7 @@ function openAudits(root) {
     try {
         const dir = join(root, '.claude', 'context', 'audits');
 
-        return readdirSync(dir).filter(file => file.endsWith('.md') && file !== '_template.md').filter(file => {
+        return readdirSync(dir).filter(file => file.endsWith('.md') && file !== '_template.md').filter((file) => {
             try {
                 return readFileSync(join(dir, file), 'utf8').split(/\r?\n/).some(line => line.trim() === 'Status: open');
             } catch {
@@ -88,6 +89,7 @@ export function message(root) {
     const lines = [
         `Brigade v${current} manages this project.`
     ];
+
     const name = branch(root);
 
     if (name) {

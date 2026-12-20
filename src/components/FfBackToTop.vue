@@ -33,18 +33,18 @@ useFrameListener(enabled, update, [
 </script>
 
 <template>
-  <ClientOnly>
-    <button
-      v-if="enabled"
-      type="button"
-      class="ff-to-top ff-label"
-      :class="{ 'is-visible': visible }"
-      :inert="visible ? undefined : true"
-      :title="title"
-      @click="toTop"
-    >
-      <span aria-hidden="true">&#8593;</span>
-      <span>{{ labels.backToTop }}</span>
-    </button>
-  </ClientOnly>
+    <ClientOnly>
+        <button
+            v-if="enabled"
+            type="button"
+            class="ff-to-top ff-label"
+            :class="{ 'is-visible': visible }"
+            :inert="visible ? undefined : true"
+            :title="title"
+            @click="toTop"
+        >
+            <span aria-hidden="true">&#8593;</span>
+            <span>{{ labels.backToTop }}</span>
+        </button>
+    </ClientOnly>
 </template>

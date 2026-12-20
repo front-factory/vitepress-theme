@@ -24,12 +24,12 @@ useFrameListener(enabled, update, [
 </script>
 
 <template>
-  <ClientOnly>
-    <div
-      v-if="enabled"
-      class="ff-progress"
-      aria-hidden="true"
-      :style="{ transform: `scaleX(${progress})` }"
-    />
-  </ClientOnly>
+    <ClientOnly>
+        <div
+            v-if="enabled"
+            class="ff-progress"
+            aria-hidden="true"
+            :style="{ transform: `scaleX(${progress})` }"
+        />
+    </ClientOnly>
 </template>

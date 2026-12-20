@@ -1,23 +1,27 @@
 import { defineConfig, devices } from '@playwright/test';
 
 // No @types/node in the project: declare the one global this file reads.
-declare const process: { env: Record<string, string | undefined> };
+declare const process: {
+    env: Record<string, string | undefined>;
+};
 
 export default defineConfig({
     testDir: 'tests',
     forbidOnly: !!process.env.CI,
     retries: process.env.CI ? 1 : 0,
-    reporter: process.env.CI ? [
-        [
-            'list'
-        ],
-        [
-            'html',
-            {
-                open: 'never'
-            }
+    reporter: process.env.CI
+        ? [
+            [
+                'list'
+            ],
+            [
+                'html',
+                {
+                    open: 'never'
+                }
+            ]
         ]
-    ] : 'list',
+        : 'list',
     use: {
         baseURL: 'http://localhost:4173',
         reducedMotion: 'reduce'

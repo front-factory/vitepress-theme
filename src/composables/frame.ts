@@ -1,5 +1,8 @@
 import {
-    onMounted, toValue, watchEffect, type MaybeRefOrGetter
+    onMounted,
+    toValue,
+    watchEffect,
+    type MaybeRefOrGetter
 } from 'vue';
 
 /**

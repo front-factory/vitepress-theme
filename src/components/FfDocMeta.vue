@@ -1,16 +1,28 @@
 <script setup lang="ts">
 import {
-    computed, h, nextTick, onMounted, onUnmounted, ref, useId, watch
+    computed,
+    h,
+    nextTick,
+    onMounted,
+    onUnmounted,
+    ref,
+    useId,
+    watch
 } from 'vue';
+
 import { useData, useIcon } from 'vitepress';
 import { useLayout, VPIcon } from '../internal';
 import { useCopy } from '../composables/copy';
 import { resolveOption } from '../../node/options.js';
 import { resolvePageActions, type Network } from '../../node/page-actions.js';
 import { formatRelative } from '../composables/relativeTime';
+
 import {
-    format, useLabels, useThemeOptions 
+    format,
+    useLabels,
+    useThemeOptions
 } from '../composables/options';
+
 import type { DefaultTheme } from 'vitepress/theme';
 
 const { page, frontmatter, lang } = useData();
@@ -38,7 +50,7 @@ function normalize(path: string) {
 
 function contains(items: DefaultTheme.SidebarItem[], path: string): boolean {
     return items.some(
-        (item) =>
+        item =>
             (item.link && normalize(item.link) === path) || contains(item.items ?? [], path)
     );
 }
@@ -54,7 +66,7 @@ const section = computed(() => {
 
     const path = normalize(page.value.relativePath);
 
-    return sidebarGroups.value.find((group) => contains(group.items ?? [], path))?.text ?? null;
+    return sidebarGroups.value.find(group => contains(group.items ?? [], path))?.text ?? null;
 });
 
 // --------------------------------------------------------------------------------------------- //
@@ -73,12 +85,13 @@ function measure() {
         return;
     }
 
-    words.value =
-        document.querySelector('.vp-doc')?.textContent?.trim().split(/\s+/).filter(Boolean)
+    words.value
+        = document.querySelector('.vp-doc')?.textContent?.trim().split(/\s+/).filter(Boolean)
             .length ?? 0;
 }
 
 onMounted(() => nextTick(measure));
+
 watch([
     () => page.value.relativePath,
     measured
@@ -129,8 +142,8 @@ const icons = {
 const networks: Record<
     Network,
     {
-        name: string
-        url: (url: string, text: string, instance: string) => string
+        name: string;
+        url: (url: string, text: string, instance: string) => string;
     }
 > = {
     x: {
@@ -140,7 +153,7 @@ const networks: Record<
     },
     linkedin: {
         name: 'LinkedIn',
-        url: (url) =>
+        url: url =>
             `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`
     },
     bluesky: {
@@ -156,16 +169,18 @@ const networks: Record<
 };
 
 // Renders one of the paths above.
-const MetaIcon = (props: { d: string }) =>
+const MetaIcon = (props: {
+    d: string;
+}) =>
     h(
         'svg',
         {
-            class: 'ff-doc-meta-icon',
-            viewBox: '0 0 24 24',
+            'class': 'ff-doc-meta-icon',
+            'viewBox': '0 0 24 24',
             'aria-hidden': 'true'
         },
         h('path', {
-            d: props.d 
+            d: props.d
         })
     );
 
@@ -173,14 +188,16 @@ MetaIcon.props = [
     'd'
 ];
 
-const markdown = computed(() => (page.value as { ffMarkdown?: string }).ffMarkdown ?? '');
+const markdown = computed(() => (page.value as {
+    ffMarkdown?: string;
+}).ffMarkdown ?? '');
 
 const actions = computed(() => {
     const resolved = resolvePageActions(options.value);
 
     return {
         ...resolved,
-        markdown: resolved.markdown && !!markdown.value 
+        markdown: resolved.markdown && !!markdown.value
     };
 });
 
@@ -193,6 +210,7 @@ const available = computed(
 const main = computed(() =>
     actions.value.link ? 'link' : actions.value.markdown ? 'markdown' : null
 );
+
 const menuMarkdown = computed(() => main.value === 'link' && actions.value.markdown);
 const hasMenu = computed(() => menuMarkdown.value || actions.value.share.length > 0);
 
@@ -205,13 +223,15 @@ const { copied: markdownCopied, copy: copyMarkdown } = useCopy(markdown);
 const { copied: linkCopied, copy: copyLink } = useCopy(pageAddress);
 
 const copied = computed(() => markdownCopied.value || linkCopied.value);
+
 const message = computed(() =>
     linkCopied.value ? labels.value.linkCopied : markdownCopied.value ? labels.value.heroCopied : ''
 );
+
 const mainLabel = computed(
     () =>
-        message.value ||
-        (main.value === 'link' ? labels.value.copyLink : labels.value.copyMarkdown)
+        message.value
+        || (main.value === 'link' ? labels.value.copyLink : labels.value.copyMarkdown)
 );
 
 // The menu is not rendered on the server, so the logos are registered here for the build to
@@ -228,8 +248,8 @@ const menuId = useId();
 
 const shares = computed(() =>
     actions.value.share
-        .filter((id) => networks[id])
-        .map((id) => ({
+        .filter(id => networks[id])
+        .map(id => ({
             id,
             name: networks[id].name,
             href: networks[id].url(pageUrl.value, page.value.title, actions.value.instance)
@@ -304,6 +324,7 @@ function onOutside(event: Event) {
 
 onMounted(() => document.addEventListener('pointerdown', onOutside));
 onUnmounted(() => document.removeEventListener('pointerdown', onOutside));
+
 watch(
     () => page.value.relativePath,
     () => close()
@@ -316,124 +337,124 @@ const hidden = computed(
 </script>
 
 <template>
-  <div
-    v-if="!hidden"
-    class="ff-doc-meta ff-label"
-  >
-    <span
-      v-if="section"
-      class="ff-doc-meta-item"
-    >{{ section }}</span>
-
-    <ClientOnly>
-      <span
-        v-if="minutes"
-        class="ff-doc-meta-item"
-      >
-        {{ format(labels.readingTime, minutes) }}
-      </span>
-      <time
-        v-if="updated"
-        class="ff-doc-meta-item"
-        :datetime="updatedAt"
-      >
-        {{ format(labels.lastUpdated, updated) }}
-      </time>
-    </ClientOnly>
-
     <div
-      v-if="available"
-      ref="root"
-      class="ff-doc-meta-actions"
-      @keydown="onKeydown"
-      @focusout="onFocusout"
+        v-if="!hidden"
+        class="ff-doc-meta ff-label"
     >
-      <div
-        class="ff-doc-meta-split"
-        :class="{ copied }"
-      >
-        <button
-          v-if="main"
-          type="button"
-          class="ff-doc-meta-main"
-          @click="main === 'link' ? copyLink() : copyMarkdown()"
-        >
-          <MetaIcon :d="copied ? icons.check : main === 'link' ? icons.link : icons.copy" />
-          {{ mainLabel }}
-        </button>
+        <span
+            v-if="section"
+            class="ff-doc-meta-item"
+        >{{ section }}</span>
 
-        <button
-          v-if="!main || hasMenu"
-          ref="trigger"
-          type="button"
-          class="ff-doc-meta-toggle"
-          :class="{ open }"
-          aria-haspopup="menu"
-          :aria-expanded="open"
-          :aria-controls="open ? menuId : undefined"
-          :aria-label="main ? labels.pageActions : undefined"
-          @click="toggle"
-        >
-          <template v-if="!main">
-            <MetaIcon :d="icons.share" />
-            {{ labels.share }}
-          </template>
-          <MetaIcon
-            class="ff-doc-meta-chevron"
-            :d="icons.chevron"
-          />
-        </button>
-      </div>
+        <ClientOnly>
+            <span
+                v-if="minutes"
+                class="ff-doc-meta-item"
+            >
+                {{ format(labels.readingTime, minutes) }}
+            </span>
+            <time
+                v-if="updated"
+                class="ff-doc-meta-item"
+                :datetime="updatedAt"
+            >
+                {{ format(labels.lastUpdated, updated) }}
+            </time>
+        </ClientOnly>
 
-      <span
-        class="visually-hidden"
-        aria-live="polite"
-      >{{ message }}</span>
-
-      <div
-        v-if="open"
-        :id="menuId"
-        class="ff-doc-meta-menu"
-        role="menu"
-      >
-        <button
-          v-if="menuMarkdown"
-          type="button"
-          role="menuitem"
-          @click="copyMarkdown(); close(true)"
+        <div
+            v-if="available"
+            ref="root"
+            class="ff-doc-meta-actions"
+            @keydown="onKeydown"
+            @focusout="onFocusout"
         >
-          <MetaIcon :d="icons.copy" />
-          <span class="ff-doc-meta-menu-text">
-            {{ labels.copyMarkdown }}
-            <small>{{ labels.copyMarkdownHint }}</small>
-          </span>
-        </button>
+            <div
+                class="ff-doc-meta-split"
+                :class="{ copied }"
+            >
+                <button
+                    v-if="main"
+                    type="button"
+                    class="ff-doc-meta-main"
+                    @click="main === 'link' ? copyLink() : copyMarkdown()"
+                >
+                    <MetaIcon :d="copied ? icons.check : main === 'link' ? icons.link : icons.copy" />
+                    {{ mainLabel }}
+                </button>
 
-        <hr
-          v-if="menuMarkdown && shares.length"
-          role="separator"
-        >
+                <button
+                    v-if="!main || hasMenu"
+                    ref="trigger"
+                    type="button"
+                    class="ff-doc-meta-toggle"
+                    :class="{ open }"
+                    aria-haspopup="menu"
+                    :aria-expanded="open"
+                    :aria-controls="open ? menuId : undefined"
+                    :aria-label="main ? labels.pageActions : undefined"
+                    @click="toggle"
+                >
+                    <template v-if="!main">
+                        <MetaIcon :d="icons.share" />
+                        {{ labels.share }}
+                    </template>
+                    <MetaIcon
+                        class="ff-doc-meta-chevron"
+                        :d="icons.chevron"
+                    />
+                </button>
+            </div>
 
-        <a
-          v-for="share in shares"
-          :key="share.id"
-          role="menuitem"
-          :href="share.href"
-          target="_blank"
-          rel="noopener noreferrer"
-          @click="closeSoon"
-        >
-          <VPIcon
-            class="ff-doc-meta-brand"
-            :icon="`simple-icons:${share.id}`"
-          />
-          <span class="ff-doc-meta-menu-text">{{ format(labels.shareOn, share.name) }}</span>
-          <MetaIcon
-            class="ff-doc-meta-external"
-            :d="icons.external"
-          />
-        </a>
-      </div>
+            <span
+                class="visually-hidden"
+                aria-live="polite"
+            >{{ message }}</span>
+
+            <div
+                v-if="open"
+                :id="menuId"
+                class="ff-doc-meta-menu"
+                role="menu"
+            >
+                <button
+                    v-if="menuMarkdown"
+                    type="button"
+                    role="menuitem"
+                    @click="copyMarkdown(); close(true)"
+                >
+                    <MetaIcon :d="icons.copy" />
+                    <span class="ff-doc-meta-menu-text">
+                        {{ labels.copyMarkdown }}
+                        <small>{{ labels.copyMarkdownHint }}</small>
+                    </span>
+                </button>
+
+                <hr
+                    v-if="menuMarkdown && shares.length"
+                    role="separator"
+                >
+
+                <a
+                    v-for="share in shares"
+                    :key="share.id"
+                    role="menuitem"
+                    :href="share.href"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    @click="closeSoon"
+                >
+                    <VPIcon
+                        class="ff-doc-meta-brand"
+                        :icon="`simple-icons:${share.id}`"
+                    />
+                    <span class="ff-doc-meta-menu-text">{{ format(labels.shareOn, share.name) }}</span>
+                    <MetaIcon
+                        class="ff-doc-meta-external"
+                        :d="icons.external"
+                    />
+                </a>
+            </div>
+        </div>
     </div>
-  </div>
 </template>

@@ -1,6 +1,12 @@
 import type {
-    HeadConfig, PageData, SiteConfig, TransformContext, TransformPageContext, UserConfig
+    HeadConfig,
+    PageData,
+    SiteConfig,
+    TransformContext,
+    TransformPageContext,
+    UserConfig
 } from 'vitepress';
+
 import type { ThemeConfig } from './src/types';
 
 declare const config: UserConfig<ThemeConfig>;
@@ -13,7 +19,9 @@ declare const config: UserConfig<ThemeConfig>;
 export declare function ffTransformPageData(
     pageData: PageData,
     ctx: TransformPageContext<ThemeConfig>
-): Promise<{ ffMarkdown: string } | undefined>;
+): Promise<{
+    ffMarkdown: string;
+} | undefined>;
 
 /**
  * Writes the files generated at the end of the build (`llms.txt`, and the blog feed and Open Graph

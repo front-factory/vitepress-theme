@@ -1,7 +1,12 @@
 <script setup lang="ts">
 import {
-    computed, onMounted, onUnmounted, ref, watch
+    computed,
+    onMounted,
+    onUnmounted,
+    ref,
+    watch
 } from 'vue';
+
 import { useLabels, useThemeOptions } from '../composables/options';
 import { normalizeLink } from '../internal';
 import { BANNER_DISMISSED_CLASS, bannerKey } from '../../node/banner.js';
@@ -11,6 +16,7 @@ const labels = useLabels();
 const banner = computed(() => options.value.banner);
 
 const el = ref<HTMLElement>();
+
 let observer: ResizeObserver | undefined;
 
 // The class is set on <html> by an inline script injected in the head, so a dismissed banner never
@@ -77,54 +83,54 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div
-    v-if="banner"
-    ref="el"
-    class="ff-banner"
-    :data-variant="banner.variant ?? 'ink'"
-    :data-gradient="banner.gradient || undefined"
-  >
-    <component
-      :is="banner.link ? 'a' : 'div'"
-      class="ff-banner-body"
-      :href="banner.link ? normalizeLink(banner.link) : undefined"
+    <div
+        v-if="banner"
+        ref="el"
+        class="ff-banner"
+        :data-variant="banner.variant ?? 'ink'"
+        :data-gradient="banner.gradient || undefined"
     >
-      <span
-        v-if="banner.icon"
-        class="ff-banner-icon"
-        aria-hidden="true"
-      >{{ banner.icon }}</span>
-      <span
-        class="ff-banner-text"
-        v-html="banner.text"
-      />
-      <span
-        v-if="banner.link"
-        class="ff-banner-cta"
-      >
-        {{ banner.linkText ?? labels.bannerCta }}
-        <span aria-hidden="true">&#8594;</span>
-      </span>
-    </component>
+        <component
+            :is="banner.link ? 'a' : 'div'"
+            class="ff-banner-body"
+            :href="banner.link ? normalizeLink(banner.link) : undefined"
+        >
+            <span
+                v-if="banner.icon"
+                class="ff-banner-icon"
+                aria-hidden="true"
+            >{{ banner.icon }}</span>
+            <span
+                class="ff-banner-text"
+                v-html="banner.text"
+            />
+            <span
+                v-if="banner.link"
+                class="ff-banner-cta"
+            >
+                {{ banner.linkText ?? labels.bannerCta }}
+                <span aria-hidden="true">&#8594;</span>
+            </span>
+        </component>
 
-    <button
-      type="button"
-      class="ff-banner-close"
-      :aria-label="labels.bannerDismiss"
-      @click="dismiss"
-    >
-      <svg
-        width="12"
-        height="12"
-        viewBox="0 0 12 12"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.5"
-        stroke-linecap="round"
-        aria-hidden="true"
-      >
-        <path d="M1.5 1.5l9 9M10.5 1.5l-9 9" />
-      </svg>
-    </button>
-  </div>
+        <button
+            type="button"
+            class="ff-banner-close"
+            :aria-label="labels.bannerDismiss"
+            @click="dismiss"
+        >
+            <svg
+                width="12"
+                height="12"
+                viewBox="0 0 12 12"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                aria-hidden="true"
+            >
+                <path d="M1.5 1.5l9 9M10.5 1.5l-9 9" />
+            </svg>
+        </button>
+    </div>
 </template>

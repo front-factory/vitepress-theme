@@ -7,9 +7,9 @@ const labels = useLabels();
 
 const props = defineProps<{
     /** Text of the badge; for `since`, the version, printed through the `apiSince` label. */
-    text?: string
+    text?: string;
     /** `tip`, `info`, `warning` and `danger` come from VitePress; `new`, `beta`, `deprecated` and `since` from the theme. */
-    type?: string
+    type?: string;
 }>();
 
 const shown = computed(() => (props.type === 'since' && props.text ? format(labels.value.apiSince, props.text) : props.text));
@@ -17,10 +17,10 @@ const shown = computed(() => (props.type === 'since' && props.text ? format(labe
 
 <!-- VPBadge types `type` as a closed union but only uses it as a class name, hence the cast. -->
 <template>
-  <VPBadge
-    :type="(type as 'tip' | undefined)"
-    :text="shown"
-  >
-    <slot />
-  </VPBadge>
+    <VPBadge
+        :type="(type as 'tip' | undefined)"
+        :text="shown"
+    >
+        <slot />
+    </VPBadge>
 </template>

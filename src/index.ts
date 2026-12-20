@@ -36,7 +36,6 @@ const theme: Theme = {
         app.component('Api', Api);
         app.component('Badge', Badge);
         // `layout: blog` in the frontmatter resolves to this component by name.
-        // eslint-disable-next-line vue/component-definition-name-casing
         app.component('blog', FfBlog);
         app.component('Callout', Callout);
         app.component('Card', Card);
@@ -67,7 +66,9 @@ export { default as Timeline } from './content/Timeline.vue';
 export { default as TimelineItem } from './content/TimelineItem.vue';
 
 export {
-    defaultLabels, useLabels, useThemeOptions 
+    defaultLabels,
+    useLabels,
+    useThemeOptions
 } from './composables/options';
 
 export type {

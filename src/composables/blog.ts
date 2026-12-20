@@ -1,8 +1,11 @@
 import { computed } from 'vue';
 import { useData } from 'vitepress';
 import { useThemeOptions } from './options';
+
 import {
-    blogDir, isPostPath, resolveAuthor 
+    blogDir,
+    isPostPath,
+    resolveAuthor
 } from '../../node/blog.js';
 
 export { resolveAuthor };

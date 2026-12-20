@@ -5,9 +5,15 @@ import { BANNER_DISMISSED_CLASS, bannerKey } from './node/banner.js';
 import { generateLlms } from './node/llms.js';
 import { generateOg } from './node/og.js';
 import { resolvePageActions } from './node/page-actions.js';
+
 import {
-    hasSource, ogOptions, ogSlug, parseSource, readPages
+    hasSource,
+    ogOptions,
+    ogSlug,
+    parseSource,
+    readPages
 } from './node/pages.js';
+
 import { generateRss } from './node/rss.js';
 
 const dir = import.meta.dirname;
@@ -119,8 +125,8 @@ export function ffTransformHead({ siteData, siteConfig, page, pageData }) {
         head.push([
             'script',
             {},
-            `try{if(localStorage.getItem(${key}))` +
-                `document.documentElement.classList.add('${BANNER_DISMISSED_CLASS}')}catch(e){}`
+            `try{if(localStorage.getItem(${key}))`
+            + `document.documentElement.classList.add('${BANNER_DISMISSED_CLASS}')}catch(e){}`
         ]);
     }
 
@@ -148,14 +154,14 @@ export function ffTransformHead({ siteData, siteConfig, page, pageData }) {
                 'meta',
                 {
                     property: 'og:title',
-                    content: title 
+                    content: title
                 }
             ],
             [
                 'meta',
                 {
                     property: 'og:description',
-                    content: description 
+                    content: description
                 }
             ]
         );
@@ -218,25 +224,25 @@ export function ffTransformHead({ siteData, siteConfig, page, pageData }) {
 const config = {
     vite: {
         resolve: {
-            alias 
+            alias
         },
         optimizeDeps: {
             exclude: [
                 pkg
-            ] 
+            ]
         },
         ssr: {
             noExternal: [
                 pkg
-            ] 
+            ]
         },
         server: {
             fs: {
                 allow: [
                     dir,
                     searchForWorkspaceRoot(process.cwd())
-                ] 
-            } 
+                ]
+            }
         }
     },
     transformPageData: ffTransformPageData,
