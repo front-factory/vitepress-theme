@@ -1,36 +1,27 @@
-import config from '@front-factory/eslint-config';
-import vue from 'eslint-plugin-vue';
-import tseslint from 'typescript-eslint';
+import {
+    defineConfig,
+    globalIgnores
+} from 'eslint/config';
 
-export default tseslint.config(
+import frontFactory from '@front-factory/eslint-config';
+
+export default defineConfig([
+    globalIgnores([
+        'types/**',
+        'playground/.vitepress/cache/**',
+        'playground/.vitepress/dist/**'
+    ]),
     {
-        ignores: [
-            'dist/**',
-            'types/**',
-            'playground/.vitepress/cache/**',
-            'playground/.vitepress/dist/**'
+        extends: [
+            frontFactory()
         ]
-    },
-    ...config,
-    ...tseslint.configs.recommended,
-    ...vue.configs['flat/recommended'],
-    {
-        files: [
-            '**/*.vue'
-        ],
-        languageOptions: {
-            parserOptions: {
-                parser: tseslint.parser
-            }
-        }
     },
     {
         // Api/Card/Kbd/Steps are the theme's public markdown components — registered and
         // consumed under these exact short names (`<Kbd>`, `<Steps>`...). Renaming them to
         // satisfy these rules would break every site's markdown.
         files: [
-            'src/content/**/*.vue',
-            'src/index.ts'
+            'src/content/**/*.vue'
         ],
         rules: {
             'vue/multi-word-component-names': 'off',
@@ -48,4 +39,4 @@ export default tseslint.config(
             'vue/no-v-html': 'off'
         }
     }
-);
+]);
