@@ -1,69 +1,28 @@
 import { existsSync } from 'node:fs';
-import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { createContentLoader } from 'vitepress';
 import { firstHeading } from './blog.js';
 import { resolveOption } from './options.js';
 
 const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/;
 
 /**
- * Reads the few frontmatter keys the build helpers need. A full YAML parser would be a new
- * dependency for what is, here, scalars and flat lists: `key: value`, `key: [a, b]` and block
- * `- item` lists. Anything fancier (nested maps, multi-line strings) is left out on purpose.
+ * A page's Markdown without its frontmatter block, trimmed.
  *
  * @param {string} source
- * @returns {{ data: Record<string, string | string[]>, body: string }}
  */
-export function parseSource(source) {
-    const match = FRONTMATTER.exec(source);
-    const data = {};
+export function stripFrontmatter(source) {
+    return source.replace(FRONTMATTER, '').trim();
+}
 
-    if (!match) {
-        return {
-            data,
-            body: source.trim()
-        };
-    }
-
-    const unquote = value => value.trim().replace(/^(['"])(.*)\1$/, '$2');
-
-    let list = null;
-
-    for (const line of match[1].split(/\r?\n/)) {
-        const item = /^\s+-\s+(.*)$/.exec(line);
-
-        if (item && list) {
-            list.push(unquote(item[1]));
-            continue;
-        }
-
-        const pair = /^([\w-]+):\s*(.*)$/.exec(line);
-
-        list = null;
-
-        if (!pair) {
-            continue;
-        }
-
-        const [
-            ,
-            key,
-            value
-        ] = pair;
-
-        if (value.startsWith('[') && value.endsWith(']')) {
-            data[key] = value.slice(1, -1).split(',').map(unquote).filter(Boolean);
-        } else if (value === '') {
-            list = data[key] = [];
-        } else {
-            data[key] = unquote(value);
-        }
-    }
-
-    return {
-        data,
-        body: source.slice(match[0].length).trim()
-    };
+/**
+ * Whether a page turns a generated output off, as in `llms: false` or `og: 'false'`.
+ *
+ * @param {Record<string, unknown>} frontmatter
+ * @param {string} key
+ */
+export function isOptedOut(frontmatter, key) {
+    return frontmatter[key] === false || frontmatter[key] === 'false';
 }
 
 /**
@@ -115,41 +74,47 @@ export function hasSource(siteConfig, page) {
     return existsSync(join(siteConfig.srcDir, page));
 }
 
+/** A frontmatter scalar as one line of text: YAML also yields numbers, booleans and dates. */
+const toText = value => String(value ?? '').replace(/[ \t\r\n]+/g, ' ').trim();
+
 /**
  * Every Markdown page of the site, source read and frontmatter parsed. `404.md` is left out.
  *
  * @param {import('vitepress').SiteConfig} siteConfig
  */
 export async function readPages(siteConfig) {
-    const pages = [];
+    // A dynamic route or generated page has no source to read.
+    const sources = siteConfig.pages.filter(page => page !== '404.md' && hasSource(siteConfig, page));
 
-    for (const page of siteConfig.pages) {
-        if (page === '404.md') {
-            continue;
-        }
+    // The loader reads and parses like VitePress itself. Its results carry no source path, but they
+    // keep the order of the files given.
+    const loaded = await createContentLoader([], {
+        includeSrc: true
+    }).load(sources.map(page => join(siteConfig.srcDir, page)));
 
-        // Dynamic route or generated page: no source to read.
-        if (!hasSource(siteConfig, page)) {
-            continue;
-        }
+    return sources.map((page, i) => {
+        const { src, frontmatter } = loaded[i];
+        const body = stripFrontmatter(src);
 
-        const source = await readFile(join(siteConfig.srcDir, page), 'utf8');
-        const { data, body } = parseSource(source);
-        const heading = firstHeading(body);
+        // The feed takes the excerpt as it is, and only accepts text.
+        const data = (frontmatter.excerpt ?? null) === null
+            ? frontmatter
+            : {
+                ...frontmatter,
+                excerpt: toText(frontmatter.excerpt)
+            };
 
-        pages.push({
+        return {
             page,
             data,
             body,
             url: pageUrl(siteConfig, page),
-            title: data.title || heading || (page === 'index.md'
+            title: toText(data.title) || firstHeading(body) || (page === 'index.md'
                 ? siteConfig.site.title
                 : page.replace(/\.md$/, '').split('/').pop()),
-            description: data.description || ''
-        });
-    }
-
-    return pages;
+            description: toText(data.description)
+        };
+    });
 }
 
 /** Filename (without extension) of a page's generated image: its source path, flattened. */

@@ -8,10 +8,11 @@ import { resolvePageActions } from './node/page-actions.js';
 
 import {
     hasSource,
+    isOptedOut,
     ogOptions,
     ogSlug,
-    parseSource,
-    readPages
+    readPages,
+    stripFrontmatter
 } from './node/pages.js';
 
 import { generateRss } from './node/rss.js';
@@ -61,7 +62,7 @@ export async function ffTransformPageData(pageData, { siteConfig }) {
         const source = await readFile(join(siteConfig.srcDir, pageData.filePath), 'utf8');
 
         return {
-            ffMarkdown: parseSource(source).body
+            ffMarkdown: stripFrontmatter(source)
         };
     } catch {
         // Virtual or generated page: there is no source file to copy.
@@ -144,7 +145,7 @@ export function ffTransformHead({ siteData, siteConfig, page, pageData }) {
 
     // The image itself is drawn by `ffBuildEnd`; the two must agree on its address and on which pages
     // have one.
-    if (ff?.og && page !== '404.md' && pageData.frontmatter.og !== false) {
+    if (ff?.og && page !== '404.md' && !isOptedOut(pageData.frontmatter, 'og')) {
         const { hostname } = ogOptions(siteConfig);
         const title = pageData.title || siteData.title;
         const description = pageData.description || siteData.description;

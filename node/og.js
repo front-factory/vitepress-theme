@@ -5,7 +5,12 @@ import {
 } from 'node:fs/promises';
 
 import { join, resolve } from 'node:path';
-import { ogOptions, ogSlug } from './pages.js';
+
+import {
+    isOptedOut,
+    ogOptions,
+    ogSlug
+} from './pages.js';
 
 const WIDTH = 1200;
 const HEIGHT = 630;
@@ -142,7 +147,7 @@ export async function generateOg(siteConfig, allPages) {
     });
 
     for (const { page, data, title, description } of allPages) {
-        if (data.og === 'false') {
+        if (isOptedOut(data, 'og')) {
             continue;
         }
 

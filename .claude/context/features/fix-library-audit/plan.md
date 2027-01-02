@@ -23,7 +23,7 @@
     - check: `npm run test:unit` passes, `npx playwright test --list` still lists the same 88 tests.
     - model: sonnet
 
-- [ ] 2. Read pages with the VitePress loader (L1, L5)
+- [x] 2. Read pages with the VitePress loader (L1, L5)
     - files: `node/pages.js`, `node/llms.js`, `node/og.js`, `config.js`, `tests/unit/pages.test.js` plus fixture pages
     - test: fixture pages with `llms: false # note`, `og: false # note`, `llms: "false"`, and a folded `description: >-`; the first and third are absent from `llms.txt` and `llms-full.txt`, the description is the folded text, `ffTransformHead` adds no og tag for the second; fails today on the comments and on `>-`.
     - change: `readPages` uses `createContentLoader(..., { includeSrc: true })` and keeps its own page-to-file mapping (the loader result has no source path: call `load()` once with the absolute file paths, results keep their order), `data` being the real frontmatter, `title` and `description` converted to strings (an unquoted YAML date arrives as a `Date`); one helper `isOptedOut(frontmatter, key)` accepts `false` and `'false'` and is used by llms, `generateOg` and `ffTransformHead`; `parseSource` is replaced by `stripFrontmatter`, used by `readPages` and `ffTransformPageData` with the same output as today.
@@ -100,3 +100,5 @@
     - model: sonnet
 
 ## Rulings
+
+- step 2: titles and descriptions are collapsed to one line, since llms.txt has one line per page. If wrong: drop the replace in toText.

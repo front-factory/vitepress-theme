@@ -1,6 +1,6 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { hostnameOf } from './pages.js';
+import { hostnameOf, isOptedOut } from './pages.js';
 
 /**
  * Writes `llms.txt` (an index of the pages) and `llms-full.txt` (their Markdown, concatenated) to
@@ -12,7 +12,7 @@ import { hostnameOf } from './pages.js';
 export async function generateLlms(siteConfig, allPages) {
     const { title, description } = siteConfig.site;
     const hostname = hostnameOf(siteConfig) ?? '';
-    const pages = allPages.filter(({ data }) => data.llms !== 'false');
+    const pages = allPages.filter(({ data }) => !isOptedOut(data, 'llms'));
 
     const index = pages.map(({ url, title: name, description: summary }) =>
         `- [${name}](${hostname}${url})${summary ? `: ${summary}` : ''}`);
