@@ -265,7 +265,8 @@ export interface ThemeOptions {
      */
     blog?: BlogConfig;
     /**
-     * One 1200x630 PNG per page in `og/`, with the matching `og:image` and `twitter:card` tags.
+     * One 1200x630 PNG per page in `og/`, with the matching `og:image` and `twitter:card` tags
+     * (none on dynamic route pages).
      * Off by default; a page opts out with `og: false` in its frontmatter. It needs fonts, so it
      * is an object (`true` alone is rejected at build time).
      */

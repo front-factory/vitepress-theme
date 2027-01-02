@@ -243,7 +243,7 @@ The Markdown source is read at build time by `ffTransformPageData` (see [Custom 
 
 ## Home page
 
-Standard VitePress home frontmatter, read with an editorial hierarchy: `hero.name` becomes the kicker, `hero.text` the headline. Three additions fill the page out, all typed by the exported `HeroExtras` interface:
+Standard VitePress home frontmatter, read with an editorial hierarchy: `hero.name` becomes the kicker, `hero.text` the headline; with a `name` alone, the name is the headline. Three additions fill the page out, all typed by the exported `HeroExtras` interface:
 
 - `hero.command` puts an install panel in the second column of the hero, carrying the command and the actions. The box and its "Install" heading only print when there are actions to go with the command; with none, it is the bare command line, borderless outside its own. It is sized to the panel's own fixed box.
 - `hero.quote` prints a short line under the tagline, ruled and set in italics like a markdown blockquote. Inline HTML works, so a term inside it can carry its own `<strong>`.
@@ -326,11 +326,13 @@ const sponsors = [
 
 ### llms.txt
 
-`llms: true` writes two files to the output directory: `llms.txt`, an index (title, link and description of each page), and `llms-full.txt`, the Markdown of every page. Links are absolute when `sitemap.hostname` is set, and respect `base` and `cleanUrls`. `404.md` and pages with `llms: false` are skipped.
+`llms: true` writes two files to the output directory: `llms.txt`, an index (title, link and description of each page), and `llms-full.txt`, the Markdown of every page. Links are absolute when `sitemap.hostname` is set, and respect `base` and `cleanUrls`. `404.md`, dynamic routes and pages with `llms: false` are skipped.
+
+A page's title is its frontmatter `title`, else its first level-1 heading outside code blocks. Failing both, an `index.md` takes the site title at the root, the locale's title at the root of a locale and its folder name elsewhere; any other page takes its file name. The same titles are drawn on the [Open Graph images](#open-graph-images).
 
 ### Open Graph images
 
-`og` is an object `{ fonts, hostname? }`; `true` alone is rejected for lack of a font. At the end of the build, a 1200x630 PNG per page is drawn into `og/` (site name, page title, description, a rule in the accent colour), and `og:image`, `og:title`, `og:description` and `twitter:card: summary_large_image` are added to the page head.
+`og` is an object `{ fonts, hostname? }`; `true` alone is rejected for lack of a font. At the end of the build, a 1200x630 PNG per page is drawn into `og/` (site name, page title, description, a rule in the accent colour), following the page path: `guide/page.md` gives `og/guide/page.png`. The cards use the theme's light colours, with the accent of the top-level `ff.preset` when set (one set under a locale is not read); your own CSS overrides are not read. `og:image`, `og:title`, `og:description` and `twitter:card: summary_large_image` are added to the page head. Pages of dynamic routes get no image: only `og:title` and `og:description`.
 
 ```ts
 og: {
