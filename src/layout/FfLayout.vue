@@ -1,5 +1,10 @@
 <script setup lang="ts">
-import { useSlots } from 'vue';
+import {
+    onMounted,
+    useSlots,
+    watchEffect
+} from 'vue';
+
 import { useData } from 'vitepress';
 import DefaultTheme from 'vitepress/theme';
 import FfBackToTop from '../components/FfBackToTop.vue';
@@ -14,6 +19,17 @@ import { useThemeOptions } from '../composables/options';
 const { Layout } = DefaultTheme;
 const options = useThemeOptions();
 const { frontmatter } = useData();
+
+// The inline head script only exists in the build: dev and locale changes are covered from here.
+onMounted(() => watchEffect(() => {
+    const { preset } = options.value;
+
+    if (preset) {
+        document.documentElement.dataset.ffPreset = preset;
+    } else {
+        delete document.documentElement.dataset.ffPreset;
+    }
+}));
 
 // Four slots carry the additions of this theme; every other slot the site passes in is forwarded
 // untouched, so the whole default slot surface keeps working.
