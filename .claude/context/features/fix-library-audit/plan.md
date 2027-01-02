@@ -63,7 +63,7 @@
     - audit: L9
     - model: sonnet
 
-- [ ] 7. Always an h1 in the hero (L3)
+- [x] 7. Always an h1 in the hero (L3)
     - files: `src/components/FfHero.vue`, `tests/unit/hero.test.js` plus a fixture home page
     - test: the built HTML of a home page whose hero has only `name` contains one h1 with that name; a hero with name and text keeps name as the kicker `p` and text as the h1; the first case fails today.
     - change: without text, name is rendered as the h1 with classes `ff-hero-title ff-display`, and no kicker.
@@ -71,7 +71,7 @@
     - audit: L3
     - model: sonnet
 
-- [ ] 8. Accent preset in dev (L8)
+- [x] 8. Accent preset in dev (L8)
     - files: `src/layout/FfLayout.vue`, `tests/dev.spec.ts`, fixture config
     - test: Playwright, `desktop-light` project only: start the fixture with VitePress `createServer` on a free port, expect `data-ff-preset` on `html` to be the configured preset, close the server; fails today.
     - change: on the client only, `FfLayout` keeps `document.documentElement.dataset.ffPreset` in sync with `options.preset` and removes it when unset; the inline head script stays.
@@ -79,7 +79,7 @@
     - audit: L8
     - model: sonnet
 
-- [ ] 9. Interaction tests (L10)
+- [x] 9. Interaction tests (L10)
     - files: `tests/interactions.spec.ts`
     - test: on the playground: dismissing the banner hides it and it stays hidden after a reload; a feedback answer shows the thanks and sends the request, with `https://example.com/feedback` mocked by `page.route` so nothing leaves the machine; the hero command copy and the page "Copy as Markdown" put the expected text in the clipboard and give the copied feedback.
     - change: none in the library. These tests cover existing behavior: to prove each one can fail, break the code temporarily, see it red, restore. A real defect found is reported, not fixed here.
@@ -87,14 +87,14 @@
     - audit: L10
     - model: sonnet
 
-- [ ] 10. Update the guide
+- [x] 10. Update the guide
     - files: `playground/guide/configuration.md`, and the `config.d.ts` and `src/types.ts` comments if they describe the changed behavior
     - test: none (docs)
     - change: OG section: the image path follows the page path, colors follow `ff.preset`, no image on dynamic routes; say that `llms: false` and `og: false` accept usual YAML. Only where the text is now wrong or incomplete.
     - check: `npm run build:playground`, `npm run lint`
     - model: sonnet
 
-- [ ] 11. Whole-feature check
+- [x] 11. Whole-feature check
     - files: none but `plan.md`
     - check: `npm run typecheck`, `npm run lint`, `npm run build`, `npm run build:playground`, `npm test` all pass; the 84 Playwright tests of the baseline still pass; `playground/.vitepress/dist/feed.xml` equals `C:\Users\boris\AppData\Local\Temp\claude\s\004305501630\scratchpad\baseline\feed.xml` apart from `lastBuildDate`; `npm pack --dry-run --ignore-scripts` lists no test file; no dependency added in `package.json`.
     - model: sonnet
@@ -103,3 +103,4 @@
 
 - step 2: titles and descriptions are collapsed to one line, since llms.txt has one line per page. If wrong: drop the replace in toText.
 - step 4: an untitled index.md rewritten to another file name takes that name. If wrong: one condition in fallbackTitle.
+- step 6: OG cards read the top-level ff.preset only, as the preset is site-wide. If wrong: resolve the preset per page in generateOg.
