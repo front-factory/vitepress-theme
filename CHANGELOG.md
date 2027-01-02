@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.14.1](https://github.com/front-factory/vitepress-theme/compare/v1.14.0...v1.14.1) (2027-01-02)
+
+### Bug Fixes
+
+* correct the fallback titles of generated files ([c80c414](https://github.com/front-factory/vitepress-theme/commit/c80c4148f85c69b1d09b881e831dcaf8984b29d4))
+* **hero:** render the name as the h1 without a text ([17f0d34](https://github.com/front-factory/vitepress-theme/commit/17f0d34da47b15f30f3d85acd2fbf22830702657))
+* **og:** draw the cards with the current theme colors ([fb0a521](https://github.com/front-factory/vitepress-theme/commit/fb0a5212cf4c179b40e91c6d82e6ea87152489af))
+* **og:** keep the page folders in image paths ([28b8680](https://github.com/front-factory/vitepress-theme/commit/28b8680c3e7fac9c5d211fe3da4c79e0a26b262e))
+* **og:** leave out image tags on dynamic routes ([20b00cd](https://github.com/front-factory/vitepress-theme/commit/20b00cda20ee097467de6ad866d5010f3bda8f68))
+* read page frontmatter with the VitePress loader ([a697912](https://github.com/front-factory/vitepress-theme/commit/a697912f8786e097b488d823f5cf1fbb14810c65))
+* **theme:** apply the accent preset in dev ([8fb46ef](https://github.com/front-factory/vitepress-theme/commit/8fb46ef24fefde58d41532f1bbd5f9417efb8935))
+
 ## [1.14.0](https://github.com/front-factory/vitepress-theme/compare/v1.13.2...v1.14.0) (2026-12-15)
 
 ### Features
