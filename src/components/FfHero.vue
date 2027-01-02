@@ -120,15 +120,15 @@ function hasInlineCommand() {
 
                 <slot name="home-hero-info">
                     <p
-                        v-if="name"
+                        v-if="name && text"
                         class="ff-hero-kicker ff-label"
                         v-html="name"
                     />
 
                     <h1
-                        v-if="text"
+                        v-if="text || name"
                         class="ff-hero-title ff-display"
-                        v-html="text"
+                        v-html="text || name"
                     />
 
                     <p
