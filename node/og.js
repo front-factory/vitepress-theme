@@ -4,12 +4,16 @@ import {
     writeFile
 } from 'node:fs/promises';
 
-import { join, resolve } from 'node:path';
+import {
+    dirname,
+    join,
+    resolve
+} from 'node:path';
 
 import {
     isOptedOut,
     ogOptions,
-    ogSlug
+    ogPath
 } from './pages.js';
 
 const WIDTH = 1200;
@@ -142,10 +146,6 @@ export async function generateOg(siteConfig, allPages) {
     const { site } = siteConfig;
     const dir = join(siteConfig.outDir, 'og');
 
-    await mkdir(dir, {
-        recursive: true
-    });
-
     for (const { page, data, title, description } of allPages) {
         if (isOptedOut(data, 'og')) {
             continue;
@@ -162,9 +162,12 @@ export async function generateOg(siteConfig, allPages) {
             fonts: loaded
         });
 
-        await writeFile(
-            join(dir, `${ogSlug(siteConfig.rewrites?.map?.[page] ?? page)}.png`),
-            new Resvg(svg).render().asPng()
-        );
+        const file = join(dir, `${ogPath(siteConfig.rewrites?.map?.[page] ?? page)}.png`);
+
+        await mkdir(dirname(file), {
+            recursive: true
+        });
+
+        await writeFile(file, new Resvg(svg).render().asPng());
     }
 }

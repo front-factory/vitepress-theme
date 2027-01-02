@@ -179,9 +179,14 @@ export async function readPages(siteConfig) {
     });
 }
 
-/** Filename (without extension) of a page's generated image: its source path, flattened. */
-export function ogSlug(page) {
-    return page.replace(/\.md$/, '').replace(/\//g, '-');
+/**
+ * Path (without extension) of a page's generated image under `og/`, folders kept so no two pages
+ * share one.
+ *
+ * @param {string} page Path once `rewrites` is applied.
+ */
+export function ogPath(page) {
+    return page.replace(/\.md$/, '');
 }
 
 /**

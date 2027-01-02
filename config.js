@@ -10,7 +10,7 @@ import {
     hasSource,
     isOptedOut,
     ogOptions,
-    ogSlug,
+    ogPath,
     readPages,
     stripFrontmatter
 } from './node/pages.js';
@@ -174,7 +174,7 @@ export function ffTransformHead({ siteData, siteConfig, page, pageData }) {
                     'meta',
                     {
                         property: 'og:image',
-                        content: `${hostname}${siteData.base}og/${ogSlug(page)}.png`
+                        content: `${hostname}${siteData.base}og/${ogPath(page)}.png`
                     }
                 ],
                 [

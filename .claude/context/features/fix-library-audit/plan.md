@@ -47,7 +47,7 @@
     - audit: L6, with the note "the client blog index keeps the fence and {#id} defects, blog left alone with L2"
     - model: sonnet
 
-- [ ] 5. Collision-free OG image names (L7)
+- [x] 5. Collision-free OG image names (L7)
     - files: `node/pages.js`, `node/og.js`, `config.js`, `tests/unit/og.test.js`
     - test: `a/b.md` and `a-b.md` give two different files, `og/a/b.png` and `og/a-b.png`, and each `og:image` URL matches a file written by `generateOg`; fails today.
     - change: `ogSlug` becomes `ogPath`, which keeps the folders of the rewritten path; `generateOg` creates the subfolders; the head uses the same function.
