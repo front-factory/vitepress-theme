@@ -55,7 +55,7 @@
     - audit: L7
     - model: sonnet
 
-- [ ] 6. Current colors on OG cards (L9)
+- [x] 6. Current colors on OG cards (L9)
     - files: `node/og.js`, `tests/unit/og.test.js`
     - test: `ogColors()` equals the light paper, ink, ink-muted, rule and accent read from `src/styles/_tokens.scss`, and `ogColors(name)` has the light accent of each entry of `$presets`; fails today.
     - change: exported `ogColors(preset)`, passed to the card by `generateOg` from `ff.preset`; an unknown preset gives the default accent.

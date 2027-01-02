@@ -1,11 +1,21 @@
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { writeFile } from 'node:fs/promises';
+
+import {
+    readFile,
+    writeFile
+} from 'node:fs/promises';
+
 import { join } from 'node:path';
 import { test } from 'node:test';
 
 import { ffTransformHead } from '../../config.js';
-import { generateOg } from '../../node/og.js';
+
+import {
+    generateOg,
+    ogColors
+} from '../../node/og.js';
+
 import { readPages } from '../../node/pages.js';
 
 import {
@@ -118,4 +128,94 @@ test('the og:image of every fixture page, rewritten ones included, is a written 
             assert.equal(existsSync(join(drawn, imageOf(site, page))), true);
         });
     }
+});
+
+const tokens = await readFile(join(import.meta.dirname, '..', '..', 'src', 'styles', '_tokens.scss'), 'utf8');
+
+/** The first capture of `pattern` in `source`; fails rather than let a comparison pass on nothing. */
+function find(source, pattern) {
+    const match = source.match(pattern);
+
+    assert.ok(match, `${pattern} not found in _tokens.scss`);
+
+    return match[1];
+}
+
+const light = find(tokens, /^\$light: \(([\s\S]*?)^\);/m);
+const presets = find(tokens, /^\$presets: \(([\s\S]*?)^\);/m);
+
+const color = name => find(light, new RegExp(`"${name}": (#[0-9a-f]+)`));
+
+test('the card colors are those of the light scheme', () => {
+    assert.deepEqual(ogColors(), {
+        paper: color('paper'),
+        ink: color('ink'),
+        muted: color('ink-muted'),
+        rule: color('rule'),
+        accent: color('accent')
+    });
+});
+
+test('each accent preset gives the card its light accent', async (t) => {
+    const names = [
+        ...presets.matchAll(/^ {4}"([^"]+)": \(/gm)
+    ].map(([
+        ,
+        name
+    ]) => name);
+
+    assert.notEqual(names.length, 0, 'no preset found in _tokens.scss');
+
+    for (const name of names) {
+        await t.test(name, () => {
+            const accent = find(presets, new RegExp(`"${name}": \\(\\s*"light": \\((#[0-9a-f]+)`));
+
+            assert.deepEqual(ogColors(name), {
+                ...ogColors(),
+                accent
+            });
+        });
+    }
+});
+
+test('an unknown preset keeps the default accent', () => {
+    for (const name of [
+        'nope',
+        'constructor',
+        'toString',
+        '__proto__'
+    ]) {
+        assert.deepEqual(ogColors(name), ogColors(), name);
+    }
+});
+
+test('the card is drawn with the preset of the site', async (t) => {
+    const fixture = await onePageSite(t, 'page.md', '# Page\n');
+
+    const site = ogSite({
+        ...fixture,
+        pages: [
+            'page.md'
+        ]
+    });
+
+    const pages = await readPages(site);
+
+    const draw = async (preset) => {
+        const outDir = await tempDir(t);
+
+        site.site.themeConfig.ff.preset = preset;
+
+        await generateOg({
+            ...site,
+            outDir
+        }, pages);
+
+        return readFile(join(outDir, 'og', 'page.png'));
+    };
+
+    const plain = await draw(undefined);
+    const crimson = await draw('crimson');
+
+    assert.equal(plain.equals(crimson), false);
 });

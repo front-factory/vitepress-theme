@@ -19,12 +19,33 @@ import {
 const WIDTH = 1200;
 const HEIGHT = 630;
 
-// The default theme's light palette, so a card looks like the site it advertises.
-const paper = '#fbfaf8';
-const ink = '#17171c';
-const muted = '#5c5c66';
-const rule = '#d6d3cd';
-const accent = '#2745cf';
+// The default theme's light palette, so a card looks like the site it advertises. node/ cannot
+// read Sass: the values are repeated here, and a test keeps them equal to src/styles/_tokens.scss.
+const palette = {
+    paper: '#f3f1ec',
+    ink: '#1b1a18',
+    muted: '#4f4b45',
+    rule: '#e2dfd8',
+    accent: '#1b6f75'
+};
+
+/** The light accent of each `ff.preset`. */
+const presetAccents = {
+    emerald: '#0f7a55',
+    crimson: '#b4233c',
+    violet: '#6d3fd1',
+    amber: '#a35200'
+};
+
+/** @param {string} [preset] `themeConfig.ff.preset` */
+export function ogColors(preset) {
+    return {
+        ...palette,
+        ...Object.hasOwn(presetAccents, preset) && {
+            accent: presetAccents[preset]
+        }
+    };
+}
 
 /** Satori element, as a plain object: no JSX, no build step. */
 const el = (type, style, children) => ({
@@ -35,7 +56,9 @@ const el = (type, style, children) => ({
     }
 });
 
-function card({ siteTitle, title, description, family }) {
+function card({ siteTitle, title, description, family, colors }) {
+    const { paper, ink, muted, rule, accent } = colors;
+
     const mono = {
         fontFamily: family,
         textTransform: 'uppercase',
@@ -145,6 +168,7 @@ export async function generateOg(siteConfig, allPages) {
 
     const { site } = siteConfig;
     const dir = join(siteConfig.outDir, 'og');
+    const colors = ogColors(site.themeConfig.ff.preset);
 
     for (const { page, data, title, description } of allPages) {
         if (isOptedOut(data, 'og')) {
@@ -155,7 +179,8 @@ export async function generateOg(siteConfig, allPages) {
             siteTitle: site.title,
             title,
             description: description || site.description,
-            family: loaded[0].name
+            family: loaded[0].name,
+            colors
         }), {
             width: WIDTH,
             height: HEIGHT,
