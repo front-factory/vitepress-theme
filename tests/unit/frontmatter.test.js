@@ -1,15 +1,6 @@
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-
-import {
-    mkdir,
-    mkdtemp,
-    readFile,
-    rm,
-    writeFile
-} from 'node:fs/promises';
-
-import { tmpdir } from 'node:os';
+import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { before, test } from 'node:test';
 
@@ -18,7 +9,12 @@ import { generateLlms } from '../../node/llms.js';
 import { generateOg } from '../../node/og.js';
 import { readPages } from '../../node/pages.js';
 import { generateRss } from '../../node/rss.js';
-import { loadSite } from './site.js';
+
+import {
+    loadSite,
+    onePageSite,
+    tempDir
+} from './site.js';
 
 const fonts = join(import.meta.dirname, '..', '..', 'playground', '.vitepress', 'fonts');
 
@@ -31,17 +27,6 @@ before(async () => {
 });
 
 const pageOf = name => pages.find(({ page }) => page === name);
-
-async function tempDir(t) {
-    const dir = await mkdtemp(join(tmpdir(), 'ff-unit-'));
-
-    t.after(() => rm(dir, {
-        recursive: true,
-        force: true
-    }));
-
-    return dir;
-}
 
 /** The fixture with some `themeConfig.ff` options replaced. */
 const withFf = ff => ({
@@ -139,23 +124,6 @@ test('generateOg draws no image for the opted-out pages', async (t) => {
     assert.equal(existsSync(join(outDir, 'og', 'og-comment.png')), false);
     assert.equal(existsSync(join(outDir, 'og', 'og-quoted.png')), false);
 });
-
-/** A copy of the fixture whose only page is a temporary one, so the other tests do not see it. */
-async function onePageSite(t, page, source) {
-    const dir = await tempDir(t);
-
-    await mkdir(join(dir, 'blog'));
-    await writeFile(join(dir, page), source);
-
-    return {
-        ...siteConfig,
-        srcDir: dir,
-        outDir: dir,
-        pages: [
-            page
-        ]
-    };
-}
 
 test('a non-text excerpt is published as text in the feed', async (t) => {
     const site = await onePageSite(t, 'blog/number.md', '---\ndate: 2026-03-14\nexcerpt: 42\n---\n');

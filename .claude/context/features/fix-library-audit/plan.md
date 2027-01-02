@@ -39,7 +39,7 @@
     - audit: L4
     - model: sonnet
 
-- [ ] 4. Right fallback titles (L6)
+- [x] 4. Right fallback titles (L6)
     - files: `node/pages.js`, `tests/unit/pages.test.js` plus fixture pages
     - test: an untitled `guide/index.md` gives `guide`, an untitled `fr/index.md` gives the `fr` locale title, a `# comment` in a ``` or ~~~ fence is not a title, `# Title {#id}` gives `Title`; all fail today.
     - change: page heading logic local to `node/pages.js`, per the spec; locale roots are matched on the rewritten path; `node/blog.js` untouched.
@@ -102,3 +102,4 @@
 ## Rulings
 
 - step 2: titles and descriptions are collapsed to one line, since llms.txt has one line per page. If wrong: drop the replace in toText.
+- step 4: an untitled index.md rewritten to another file name takes that name. If wrong: one condition in fallbackTitle.

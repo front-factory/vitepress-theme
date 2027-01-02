@@ -1,7 +1,6 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { createContentLoader } from 'vitepress';
-import { firstHeading } from './blog.js';
 import { resolveOption } from './options.js';
 
 const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/;
@@ -25,6 +24,9 @@ export function isOptedOut(frontmatter, key) {
     return frontmatter[key] === false || frontmatter[key] === 'false';
 }
 
+/** The path of a page once `rewrites` is applied. */
+const rewrittenPath = (siteConfig, page) => siteConfig.rewrites?.map?.[page] ?? page;
+
 /**
  * Public URL path of a page: honours `rewrites`, `cleanUrls` and `base`.
  *
@@ -32,9 +34,7 @@ export function isOptedOut(frontmatter, key) {
  * @param {string} page Path relative to `srcDir`.
  */
 export function pageUrl(siteConfig, page) {
-    const rewritten = siteConfig.rewrites?.map?.[page] ?? page;
-
-    let url = rewritten.replace(/\.md$/, '').replace(/(^|\/)index$/, '$1');
+    let url = rewrittenPath(siteConfig, page).replace(/\.md$/, '').replace(/(^|\/)index$/, '$1');
 
     if (url && !url.endsWith('/') && !siteConfig.cleanUrls) {
         url += '.html';
@@ -78,6 +78,69 @@ export function hasSource(siteConfig, page) {
 /** A frontmatter scalar as one line of text: YAML also yields numbers, booleans and dates. */
 const toText = value => String(value ?? '').replace(/[ \t\r\n]+/g, ' ').trim();
 
+// A backtick fence cannot have a backtick in its info string: such a line is inline code.
+const FENCE_OPENING = /^ {0,3}(`{3,}(?=[^`]*$)|~{3,})/;
+const FENCE_CLOSING = /^ {0,3}(`{3,}|~{3,})[ \t]*$/;
+
+/**
+ * Text of the first `# heading` of a Markdown body outside fenced code, without its custom anchor.
+ *
+ * @param {string} body
+ */
+function pageHeading(body) {
+    let fence;
+
+    for (const line of body.split(/\r?\n/)) {
+        if (fence) {
+            // Closed by the same character, at least as many times.
+            if (FENCE_CLOSING.exec(line)?.[1].startsWith(fence)) {
+                fence = undefined;
+            }
+
+            continue;
+        }
+
+        fence = FENCE_OPENING.exec(line)?.[1];
+
+        const heading = /^#\s+(.+)$/.exec(line)?.[1];
+
+        if (heading) {
+            return heading.trim().replace(/\s*\{#[^{}\s]+\}$/, '');
+        }
+    }
+}
+
+/**
+ * Title of a page that gives none: the file name, but an `index.md` is named after its folder, and
+ * the home page of the site or of a locale after the site.
+ */
+function fallbackTitle(siteConfig, page) {
+    const { title, locales } = siteConfig.site;
+    const folders = rewrittenPath(siteConfig, page).split('/');
+
+    const file = folders.pop();
+
+    if (file !== 'index.md') {
+        const name = page.replace(/\.md$/, '').split('/').pop();
+
+        // A rewritten index.md takes its new name: `index` would name nothing.
+        return name === 'index' ? file.replace(/\.md$/, '') : name;
+    }
+
+    if (!folders.length) {
+        return title;
+    }
+
+    // As VitePress does, a locale is matched on the folder its key names.
+    const dir = folders.join('/');
+
+    if (dir !== 'root' && Object.hasOwn(locales ?? {}, dir)) {
+        return locales[dir].title ?? title;
+    }
+
+    return folders.at(-1);
+}
+
 /**
  * Every Markdown page of the site, source read and frontmatter parsed. `404.md` is left out.
  *
@@ -110,9 +173,7 @@ export async function readPages(siteConfig) {
             data,
             body,
             url: pageUrl(siteConfig, page),
-            title: toText(data.title) || firstHeading(body) || (page === 'index.md'
-                ? siteConfig.site.title
-                : page.replace(/\.md$/, '').split('/').pop()),
+            title: toText(data.title) || pageHeading(body) || fallbackTitle(siteConfig, page),
             description: toText(data.description)
         };
     });
