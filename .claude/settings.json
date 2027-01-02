@@ -42,37 +42,20 @@
             "Read(./.git/**)",
             "Read(./**/*.map)",
             "Read(./**/*.min.js)"
-        ],
-        "defaultMode": "plan"
+        ]
     },
     "model": "opus",
     "effortLevel": "medium",
     "language": "French",
-    "statusLine": {
-        "type": "command",
-        "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/hooks/run-node.sh\" \"$CLAUDE_PROJECT_DIR/.claude/hooks/statusline.mjs\""
+    "extraKnownMarketplaces": {
+        "brigade": {
+            "source": {
+                "source": "github",
+                "repo": "front-factory/brigade"
+            }
+        }
     },
-    "hooks": {
-        "SessionStart": [
-            {
-                "hooks": [
-                    {
-                        "type": "command",
-                        "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/hooks/run-node.sh\" \"$CLAUDE_PROJECT_DIR/.claude/hooks/session-start.mjs\""
-                    }
-                ]
-            }
-        ],
-        "PreToolUse": [
-            {
-                "matcher": "Bash",
-                "hooks": [
-                    {
-                        "type": "command",
-                        "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/hooks/run-node.sh\" \"$CLAUDE_PROJECT_DIR/.claude/hooks/git-guard.mjs\""
-                    }
-                ]
-            }
-        ]
+    "enabledPlugins": {
+        "brigade@brigade": true
     }
 }
