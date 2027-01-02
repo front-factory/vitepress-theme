@@ -7,6 +7,8 @@ declare const process: {
 
 export default defineConfig({
     testDir: 'tests',
+    // `tests/unit/` belongs to `node --test`.
+    testMatch: '**/*.spec.ts',
     forbidOnly: !!process.env.CI,
     retries: process.env.CI ? 1 : 0,
     reporter: process.env.CI

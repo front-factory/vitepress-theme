@@ -16,7 +16,7 @@
 
 ## Steps
 
-- [ ] 1. Set up the unit tests of `node/`
+- [x] 1. Set up the unit tests of `node/`
     - files: `package.json`, `playwright.config.ts`, `tests/unit/site.js` (helper), `tests/unit/pages.test.js`, `tests/fixtures/site/` (small VitePress site)
     - test: characterization, green at once, no red: `pageUrl` with `base`, `rewrites` and `cleanUrls`; the `feed.xml` items of the fixture (title, link, date, author, categories), written to a temporary directory.
     - change: script `test:unit` = `node --test "tests/unit/**/*.test.js"`, `test` = `npm run test:unit && playwright test`; Playwright gets `testMatch: '**/*.spec.ts'` so it ignores the unit files; tests stay outside `node/`, which is published. The fixture has a root and a `fr` locale with its own title, a dated blog post, a subfolder page, a rewrite and a dynamic route `items/[id].md` with its paths file. The helper resolves it with VitePress `resolveConfig`, which sets the `VITEPRESS_CONFIG` global that `createContentLoader` needs.

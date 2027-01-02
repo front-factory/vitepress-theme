@@ -13,7 +13,8 @@
         "lint:js": "eslint .",
         "lint:css": "stylelint \"src/**/*.scss\"",
         "lint": "npm run lint:js && npm run lint:css",
-        "test": "playwright test",
+        "test": "npm run test:unit && playwright test",
+        "test:unit": "node --test \"tests/unit/**/*.test.js\"",
         "prepare": "husky",
         "prepack": "npm run build",
         "release": "semantic-release"
