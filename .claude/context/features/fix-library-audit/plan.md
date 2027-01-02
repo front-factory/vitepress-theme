@@ -31,7 +31,7 @@
     - audit: L1, L5
     - model: sonnet
 
-- [ ] 3. No image tags on dynamic routes (L4)
+- [x] 3. No image tags on dynamic routes (L4)
     - files: `config.js`, `node/pages.js`, `tests/unit/head.test.js`
     - test: `ffTransformHead` for a dynamic route page has `og:title` and `og:description` but no `og:image`, `og:image:width`, `og:image:height`, `twitter:card`; a plain page and a rewritten page keep all of them; the dynamic case fails today.
     - change: `hasSource` also requires the source path to be in `siteConfig.pages`; for a dynamic route `pageData.filePath` is the template, which is not in `siteConfig.pages`.

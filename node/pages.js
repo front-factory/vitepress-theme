@@ -65,13 +65,14 @@ export function requireHostname(siteConfig, explicit, optionPath) {
 }
 
 /**
- * Whether a page has a source file on disk. Dynamic routes and generated pages do not.
+ * Whether a page is one of the site's pages and has a source file on disk. Dynamic routes and
+ * generated pages do not: the template of a dynamic route is on disk but is not a page.
  *
  * @param {import('vitepress').SiteConfig} siteConfig
  * @param {string} page Path relative to `srcDir`.
  */
 export function hasSource(siteConfig, page) {
-    return existsSync(join(siteConfig.srcDir, page));
+    return siteConfig.pages.includes(page) && existsSync(join(siteConfig.srcDir, page));
 }
 
 /** A frontmatter scalar as one line of text: YAML also yields numbers, booleans and dates. */
